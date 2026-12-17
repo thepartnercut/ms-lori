@@ -1,28 +1,19 @@
 # Ms Lori's Daily Questions: going live
 
-This takes about 15 minutes. Do parts 1 to 3 once, on a computer. Part 4 is on Mom's iPhone.
+This takes about 10 minutes. Do parts 1 to 3 once, on a computer. Part 4 is on Mom's iPhone.
 
-First, download three files from the Claude thread: **index.html**, **icon.png** and **Code.gs**.
+You'll need the **Code.gs** file from the Claude thread for part 2.
 
-## 1. Put the app online with GitHub Pages (about 5 minutes, free)
+## 1. Turn on the app's web address (2 minutes)
 
-You'll do this on github.com, signed in as **thepartnercut**.
+The app is already uploaded to github.com/thepartnercut/ms-lori. GitHub only lets the owner do these two switches.
 
-1. Click the **+** at the top right, then **New repository**.
-2. For **Repository name**, type `ms-lori`. Choose **Public** (free GitHub Pages needs a public repository). Leave everything else as it is and click **Create repository**.
-   Nothing private goes in this repository. The private part, the web address of your Google script, is only ever in Mom's link and your admin link.
-3. On the next page, click **uploading an existing file**. Drag **index.html** and **icon.png** onto the page, then click **Commit changes**.
-4. Click **Settings** at the top of the repository, then **Pages** in the left menu.
-5. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Set **Branch** to **main** and the folder to **/ (root)**, then click **Save**.
-6. Wait about a minute and refresh the page. It will say **Your site is live at https://thepartnercut.github.io/ms-lori/**. That's the app's address.
+1. Open **github.com/thepartnercut/ms-lori** and click **Settings**. Scroll to the bottom (**Danger Zone**), click **Change visibility**, choose **Make public**, and confirm.
+   Free GitHub Pages needs a public repository. Nothing private is in it. The private part, the web address of your Google script, is only ever in Mom's link and your admin link.
+2. Still in **Settings**, click **Pages** in the left menu. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Set **Branch** to **main** and the folder to **/ (root)**, then click **Save**.
+3. Wait about a minute and refresh. It will say **Your site is live at https://thepartnercut.github.io/ms-lori/**. Tell Claude when it's done, and Claude will check it.
 
-If you'd rather I do steps 1 to 6, say "go ahead with GitHub". I'll create the repository and upload the files. You'd then only flip it to Public and do step 5.
-
-Other ways to host it, if you'd rather not use GitHub:
-- **Cloudflare Pages** (you already use Cloudflare for thepartnercut.com): go to Workers & Pages, then Create, then Pages, then **Upload assets**. Drop in a folder with index.html and icon.png.
-- **Netlify Drop**: go to app.netlify.com/drop and drag in the same folder. You'll need a free account to keep the site.
-
-With either of these, use that site's address wherever these steps say `https://thepartnercut.github.io/ms-lori/`. Each fix I make later means uploading the folder again.
+From then on, Claude pushes any fixes straight to GitHub, so you never re-upload anything.
 
 ## 2. Connect your Google Drive (about 5 minutes)
 
@@ -82,4 +73,4 @@ Each answer is its own file in **Ms Lori Recordings / Recordings**, named like `
 - **Mom sees "The microphone needs a yes":** follow the steps on that screen. It's the same as part 4, step 3.
 - **The app asks for setup on Mom's phone:** open her link again from the text or email.
 - **Claude updates Code.gs:** paste in the new code and save. Then go to Deploy, **Manage deployments**, click the pencil icon, set Version to **New version**, and click **Deploy**. The links stay the same.
-- **Claude updates index.html:** on GitHub, open the repository, click **Add file**, then **Upload files**, drop in the new file, and click **Commit changes**. It goes live in about a minute.
+- **Claude updates the app:** nothing to do. The fix goes live on its own about a minute later.
