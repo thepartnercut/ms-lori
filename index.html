@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ms Lori's Questions</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffcf3d">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:#ffffff;--ink:#1f2430;--soft:#5b6170;--band:#ffcf3d;--bandInk:#1f2430;
+  --card:#f6f4ef;--line:#e3dfd6;--red:#d92d20;--blue:#2557d6;--green:#1f8a4c}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14161b;--ink:#f2f2f4;--soft:#b4b8c2;--band:#3a3010;--bandInk:#ffe48a;
+  --card:#1f2229;--line:#30343d;--blue:#3d6fe6;--green:#3fbf73}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "Atkinson Hyperlegible",-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.top{background:var(--band);color:var(--bandInk);padding:calc(env(safe-area-inset-top) + 18px) 20px 18px}
+.top h1{margin:0;font-size:clamp(26px,6vw,34px);line-height:1.1}
+.top p{margin:4px 0 0;font-size:19px}
+main{max-width:720px;margin:0 auto;padding:20px 20px calc(env(safe-area-inset-bottom) + 28px)}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:7px;transition:width .4s}
+.count{font-size:20px;font-weight:700}
+.q{font-size:clamp(27px,6.6vw,40px);line-height:1.25;font-weight:700;margin:18px 0 10px}
+.tip{color:var(--soft);font-size:18px;margin:0 0 18px}
+.big{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:84px;border:0;border-radius:22px;font-size:26px;font-weight:700;margin:12px 0;padding:12px 18px;color:#fff}
+.big svg{width:34px;height:34px;flex:none}
+.rec{background:var(--red)}
+.go{background:var(--blue)}
+.done{background:var(--ink);color:var(--bg)}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);min-height:64px;font-size:21px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.row .big{margin:0}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;font-size:19px;padding:12px;display:block;margin:6px auto 0}
+.live{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;color:var(--red);margin:6px 0}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}.bar i{transition:none}}
+.speak{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-size:19px;min-height:52px}
+.speak svg{width:24px;height:24px}
+.card{background:var(--card);border-radius:20px;padding:22px;margin:14px 0}
+.center{text-align:center}
+.check{width:96px;height:96px;margin:8px auto 4px;display:block;color:var(--green)}
+.status{font-size:16px;color:var(--soft);text-align:center;margin-top:18px;min-height:24px}
+.hidden{display:none!important}
+/* admin */
+.admin main{max-width:960px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.stat{background:var(--card);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:34px;line-height:1.1}
+.stat span{color:var(--soft);font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:10px 0 4px}
+.cal div{aspect-ratio:1;border-radius:6px;background:var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--soft)}
+.cal .l1{background:#9fd9b4;color:#123}.cal .l2{background:#3fbf73;color:#fff}.cal .today{outline:2px solid var(--ink)}
+h2{font-size:24px;margin:28px 0 6px}
+h3{font-size:19px;margin:18px 0 6px}
+.item{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:6px}
+.item .meta{color:var(--soft);font-size:15px}
+.item .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.small{min-height:44px;border-radius:12px;padding:8px 14px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+a{color:var(--blue)}
+input[type=text],input[type=url]{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.copybox{display:flex;gap:8px;margin:6px 0 14px}
+.copybox input{flex:1}
+audio{width:100%;max-width:420px}
+</style>
+</head>
+<body>
+<header class="top"><h1 id="hello">Hello, Lori!</h1><p id="sub">Let's get started.</p></header>
+<main id="app"><p>Loading…</p></main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V5a4 4 0 1 0-8 0v6a4 4 0 0 0 4 4zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-3.08A7 7 0 0 0 19 11z"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></symbol>
+  <symbol id="spk" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M13.2 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.5l-4.3-4.3a1 1 0 0 1 0-1.4z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></symbol>
+</svg>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const mmss = s => `${Math.floor(s/60)}:${pad(Math.floor(s%60))}`;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('lori.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('lori.' + k, JSON.stringify(v)); } catch {} }
+};
+
+// ---------- config from the link ----------
+const hash = new URLSearchParams(location.hash.slice(1));
+const isAdmin = hash.has('admin');
+if (hash.get('s')) store.set('s', hash.get('s'));
+const sid = store.get('s', '');
+// (#api=... is only honoured on a local test server)
+const testApi = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? hash.get('api') : null;
+const API = testApi || (sid ? `https://script.google.com/macros/s/${encodeURIComponent(sid)}/exec` : '');
+const MAX_SECONDS = 30 * 60;
+
+const QUESTIONS = [
+  {"id": "q001", "grades": "PreK-2", "topic": "Lesson that always works", "text": "Tell me about one lesson you have taught many times that always works. Walk me through it from start to finish: what it teaches, the age, the materials, exactly what you say, what the children do, and how you know they learned it."},
+  {"id": "q002", "grades": "PreK-K", "topic": "First letters", "text": "How do you teach a four-year-old their very first letters? Which letters do you start with and why, what do you say, what do the children do with their hands, and how long does each session last?"},
+  {"id": "q003", "grades": "PreK-K", "topic": "Counting objects", "text": "How do you teach a young child to count objects correctly, touching each one only once? Describe your exact steps, the objects you use, the mistakes children make, and how you fix each mistake."},
+  {"id": "q004", "grades": "PreK-1", "topic": "Hearing sounds in words", "text": "Describe three listening games you play to help children hear the separate sounds in words, before they ever look at letters. For each game, give the exact words you say, some example words, and how you make it harder."},
+  {"id": "q005", "grades": "PreK-K", "topic": "Circle time", "text": "Walk me through a circle time or morning meeting the way you would run it. What happens first, second and third, what songs or chants do you use, and how long does each part take?"},
+  {"id": "q006", "grades": "K-1", "topic": "Blending sounds", "text": "Teach me how you get a child to blend sounds into a word, like c, a, t into cat. Give the steps in order, the first ten words you would use, and what you do when a child can say each sound but cannot put them together."},
+  {"id": "q007", "grades": "K-1", "topic": "Numbers 1 to 10", "text": "How do you teach children to recognize and write the numbers one to ten? Describe the activities, any rhymes for forming the numbers, and how you handle numbers written backwards."},
+  {"id": "q008", "grades": "K-2", "topic": "Letter b and d mix-ups", "text": "Children often mix up b and d. Explain why this happens, and describe every trick, rhyme and activity you use to fix it."},
+  {"id": "q009", "grades": "PreK-K", "topic": "Name writing", "text": "How do you teach a child to write their own name? Describe each stage from tracing to writing it alone, the materials you use, and the most common mistakes and how you correct them."},
+  {"id": "q010", "grades": "K-2", "topic": "New struggling reader", "text": "When a new child comes to you struggling with reading, what do you do in the first session to find out exactly where they are? List what you check, in order, and the materials or cards you use for each check."},
+  {"id": "q011", "grades": "K-1", "topic": "Rhyming", "text": "How do you teach rhyming? Give me a full lesson: how you introduce it, the word pairs you use, a game the children play, and how you help a child who just cannot hear rhymes yet."},
+  {"id": "q012", "grades": "K-1", "topic": "Adding within 10", "text": "Walk me through your first lesson on adding numbers up to ten. What objects do you use, what exactly do you say, what do the children do, and what does the practice page look like?"},
+  {"id": "q013", "grades": "K-2", "topic": "Sight words", "text": "How do you teach sight words? Name the first twenty words you teach, in order, and describe two games or activities you use to practice them."},
+  {"id": "q014", "grades": "PreK-K", "topic": "Shapes", "text": "Describe a complete lesson on shapes for four and five year olds. Which shapes, what you say about each one, hands-on activities, and how you check that each child knows them."},
+  {"id": "q015", "grades": "PreK-2", "topic": "One-hour tutoring session", "text": "Describe a typical one-hour tutoring session with a young child, minute by minute. What do you always do at the start, in the middle and at the end, and why?"},
+  {"id": "q016", "grades": "K-1", "topic": "Short vowel words (CVC)", "text": "Give me a full lesson on reading three-letter words like cat, sit and mop. The word lists you use, the order of the vowels, the activities, and how you know the child is ready to move on."},
+  {"id": "q017", "grades": "PreK-K", "topic": "Patterns", "text": "How do you teach patterns to young children, like red blue red blue? Describe the activities from easiest to hardest and the exact questions you ask."},
+  {"id": "q018", "grades": "K-1", "topic": "Breaking words into sounds", "text": "How do you teach a child to break a word into its sounds so they can spell it, like hat into h, a, t? Describe the steps, the tools you use such as boxes or counters, and example words."},
+  {"id": "q019", "grades": "K-1", "topic": "More and less", "text": "How do you teach comparing numbers, more, less and the same? Describe hands-on activities, the words you use, and a short check to see if a child understands."},
+  {"id": "q020", "grades": "PreK-1", "topic": "Feelings", "text": "Describe a lesson you use to help young children name and handle their feelings. What do you read or show, what do you say, and what do the children make or do?"},
+  {"id": "q021", "grades": "K-2", "topic": "Read-aloud questions", "text": "Pick a favorite picture book. Walk me through how you read it with a child: exactly what you ask before reading, during reading and after reading."},
+  {"id": "q022", "grades": "K-1", "topic": "Subtraction meaning", "text": "How do you first teach what subtraction means? Give the story problems you tell, the objects you use, and the mistakes children make and how you fix them."},
+  {"id": "q023", "grades": "K-2", "topic": "Handwriting and pencil grip", "text": "How do you teach good letter formation and pencil grip? Describe the order you teach the letters in, the words you say while forming them, and what you do for a child with a poor grip."},
+  {"id": "q024", "grades": "PreK-1", "topic": "Fine motor skills", "text": "List the fine motor activities you use to get small hands ready for writing. For each one, describe the materials and exactly what the child does."},
+  {"id": "q025", "grades": "K-2", "topic": "Making ten", "text": "How do you teach number bonds and making ten? Describe the materials, a game you play, and the practice problems you would put on a worksheet."},
+  {"id": "q026", "grades": "1-2", "topic": "Digraphs sh ch th", "text": "Give me a full lesson on the sounds sh, ch and th. How you introduce each one, any hand motions or pictures, word lists, and a practice activity."},
+  {"id": "q027", "grades": "K-1", "topic": "Phonics for the year", "text": "If you were planning a full year of phonics for kindergarten, what would you teach each month, in order? Explain why that order works."},
+  {"id": "q028", "grades": "1-2", "topic": "Tens and ones", "text": "How do you teach place value, tens and ones? Describe the materials, how you introduce it, practice activities, and the most common confusion and how you clear it up."},
+  {"id": "q029", "grades": "PreK-K", "topic": "Transitions", "text": "What songs, chants or tricks do you use to move young children from one activity to the next without chaos? Give me the actual words."},
+  {"id": "q030", "grades": "K-2", "topic": "Letter sounds check", "text": "Describe how you check which letter sounds a child knows. What do you show them, how do you record it, and what do you teach next based on the results?"},
+  {"id": "q031", "grades": "1-2", "topic": "Silent e", "text": "Give me a full lesson on silent e, like cap becoming cape. How you explain it to a child, the word pairs you use, and practice activities."},
+  {"id": "q032", "grades": "1-2", "topic": "Telling time", "text": "Walk me through how you teach telling time, from the hour to the half hour and beyond. The materials, the order, the exact explanations, and practice ideas."},
+  {"id": "q033", "grades": "K-2", "topic": "Child who will not sit still", "text": "What do you do with a young child who cannot sit still or focus? Describe specific strategies, how you set up the lesson differently, and what you say."},
+  {"id": "q034", "grades": "1-3", "topic": "Retelling a story", "text": "How do you teach a child to retell a story with a beginning, middle and end? Describe the steps, any graphic organizer you use, and how you help a child who leaves things out."},
+  {"id": "q035", "grades": "1-2", "topic": "Coins and money", "text": "How do you teach coins and counting money? The order you introduce the coins, rhymes or tricks, hands-on activities, and practice problems."},
+  {"id": "q036", "grades": "K-2", "topic": "Writing first sentences", "text": "How do you teach a child to write their first sentences? Describe the steps, the sentence starters you use, and how you handle spelling and capital letters at that stage."},
+  {"id": "q037", "grades": "PreK-2", "topic": "Parents and reading at home", "text": "If you could hand a parent one page to help their child with reading at home, what would be on it? Tell me every tip and activity you would include."},
+  {"id": "q038", "grades": "K-2", "topic": "Reading fluency", "text": "How do you help a child who reads word by word to read smoothly? Describe your routine, how often, the materials, and how you track progress."},
+  {"id": "q039", "grades": "1-2", "topic": "Vowel teams", "text": "Give me a full lesson on vowel teams like ai, ee, oa. How you explain them, any sayings you use, word lists, and a practice game."},
+  {"id": "q040", "grades": "K-2", "topic": "Math facts games", "text": "Describe your favorite games for practicing addition and subtraction facts. For each game, explain the materials, the rules, and how you change it for different levels."},
+  {"id": "q041", "grades": "PreK-2", "topic": "Worksheet children loved", "text": "Describe a worksheet or activity page you made that children loved. What was the layout, what were the instructions, and what was each item on it?"},
+  {"id": "q042", "grades": "2-3", "topic": "Adding with regrouping", "text": "How do you teach two-digit addition with regrouping, carrying? Describe the steps, the materials, the exact words you use, the most common mistakes, and how you fix each one."},
+  {"id": "q043", "grades": "K-2", "topic": "Weather and seasons", "text": "Describe a complete lesson or week on weather and the seasons for young children. Activities, songs, books and a simple way to check what they learned."},
+  {"id": "q044", "grades": "PreK-1", "topic": "Sharing and taking turns", "text": "How do you teach young children to share and take turns? Give the actual words you use, any games or stories, and what you do when a conflict happens."},
+  {"id": "q045", "grades": "1-3", "topic": "Spelling routine", "text": "Describe your weekly spelling routine from Monday to Friday. How you pick the words, the daily activities, and how you test."},
+  {"id": "q046", "grades": "2-3", "topic": "Subtraction with borrowing", "text": "How do you teach subtraction with borrowing, regrouping? The steps, the materials, the exact explanation, the mistakes children make and how you fix them."},
+  {"id": "q047", "grades": "K-2", "topic": "Dyslexia warning signs", "text": "What signs tell you a young child might have dyslexia or a reading difficulty, and what do you do differently to teach that child?"},
+  {"id": "q048", "grades": "2-3", "topic": "Word problems", "text": "How do you teach children to solve word problems? Describe your step-by-step strategy, the key words you teach, and give me five example problems you would use."},
+  {"id": "q049", "grades": "PreK-K", "topic": "Five senses", "text": "Describe a complete lesson or week on the five senses. The activities for each sense, what the children make, and how you wrap it up."},
+  {"id": "q050", "grades": "K-2", "topic": "Multi-sensory letters", "text": "Which hands-on, multi-sensory methods do you use for letters and words, like sand, play dough or tracing in the air? Describe each one exactly."},
+  {"id": "q051", "grades": "PreK-K", "topic": "Learning centers", "text": "How do you set up learning centers for young children? Name each center, what is in it, the rules, and how children rotate."},
+  {"id": "q052", "grades": "3-4", "topic": "Multiplication meaning", "text": "How do you first teach what multiplication means? Describe the materials, the stories, the pictures like arrays, and the order you go in."},
+  {"id": "q053", "grades": "K-2", "topic": "Giving up quickly", "text": "What do you do with a child who gives up quickly and says I cannot do it? Give specific things you say and do, and how you build their confidence over time."},
+  {"id": "q054", "grades": "1-3", "topic": "Vocabulary", "text": "How do you teach new vocabulary words? Describe your routine for one word, from introducing it to the child using it on their own."},
+  {"id": "q055", "grades": "PreK-2", "topic": "Back to school week", "text": "Walk me through your plan for the first week with a new class or new student. What you do each day and why."},
+  {"id": "q056", "grades": "3-4", "topic": "Times tables", "text": "How do you help children learn their times tables by heart? The order you teach them, tricks for the hard ones, and the games and practice you use."},
+  {"id": "q057", "grades": "2-4", "topic": "Writing a paragraph", "text": "How do you teach a child to write a paragraph? Describe the steps, any organizer or color system, sentence starters, and an example paragraph you would show."},
+  {"id": "q058", "grades": "K-2", "topic": "Plants and life cycles", "text": "Describe a complete lesson or unit on how plants grow. Activities, experiments, vocabulary, and how children show what they learned."},
+  {"id": "q059", "grades": "PreK-2", "topic": "Reward systems", "text": "What reward or motivation systems have worked best for you with young children? Describe exactly how each one works and any mistakes to avoid."},
+  {"id": "q060", "grades": "K-1", "topic": "Reading assessment checklist", "text": "If you made a simple checklist to track a kindergartner's reading skills through the year, what would be on it, in order?"},
+  {"id": "q061", "grades": "3-5", "topic": "Fractions first lesson", "text": "Walk me through your first lesson on fractions. The materials, how you explain halves and quarters, the activities, and the common misunderstandings."},
+  {"id": "q062", "grades": "3-5", "topic": "Main idea", "text": "How do you teach finding the main idea of a paragraph or story? Describe the steps, any tricks or pictures you use, and example passages."},
+  {"id": "q063", "grades": "PreK-K", "topic": "Community helpers", "text": "Describe a complete lesson or unit on community helpers. The helpers you cover, the activities, any dress-up or role play, and how you wrap it up."},
+  {"id": "q064", "grades": "K-2", "topic": "Measurement", "text": "How do you teach measuring, longer and shorter, and using a ruler? Describe the activities from simplest to hardest."},
+  {"id": "q065", "grades": "PreK-2", "topic": "Parents and math at home", "text": "If you could hand a parent one page to help their child with math at home, what would be on it? Tell me every tip and activity you would include."},
+  {"id": "q066", "grades": "3-4", "topic": "Division", "text": "How do you first teach division? Describe the sharing activities, the materials, how you connect it to multiplication, and practice problems."},
+  {"id": "q067", "grades": "3-5", "topic": "Making inferences", "text": "How do you teach children to make inferences, reading between the lines? Describe your explanation, examples you use, and practice activities."},
+  {"id": "q068", "grades": "PreK-2", "topic": "Fall lessons", "text": "Describe your favorite fall or Thanksgiving lessons and activities, step by step, with the materials and what children learn."},
+  {"id": "q069", "grades": "K-2", "topic": "Learners who speak another language", "text": "How do you teach a young child who is still learning English? What do you do differently in reading and in math? Give specific examples."},
+  {"id": "q070", "grades": "1-3", "topic": "Math anxiety", "text": "What do you do with a child who is scared of math or cries over it? Specific things you say, how you change the lesson, and how you rebuild confidence."},
+  {"id": "q071", "grades": "2-4", "topic": "Maps", "text": "Describe a complete lesson on maps for young children. How you start, for example with a map of their room, the activities, and the vocabulary."},
+  {"id": "q072", "grades": "3-5", "topic": "Context clues", "text": "How do you teach children to figure out a new word using context clues? The types of clues, example sentences, and practice activities."},
+  {"id": "q073", "grades": "PreK-2", "topic": "Winter and holiday lessons", "text": "Describe your favorite winter or holiday season lessons and activities, step by step, with the materials and what children learn."},
+  {"id": "q074", "grades": "K-2", "topic": "Flashcards", "text": "Which sets of flashcards do you use and make? For each set, tell me exactly what goes on the cards and how you use them with a child."},
+  {"id": "q075", "grades": "4-6", "topic": "Equivalent and adding fractions", "text": "How do you teach equivalent fractions and adding fractions with different denominators? The steps, the explanation, the visuals, and common mistakes."},
+  {"id": "q076", "grades": "3-5", "topic": "Parts of speech", "text": "How do you teach nouns, verbs and adjectives? Describe the explanations, any colors or games, and practice activities."},
+  {"id": "q077", "grades": "K-2", "topic": "Advanced learner", "text": "What do you do with a young child who is ahead of the others? How do you stretch them in reading and math? Give specific activities."},
+  {"id": "q078", "grades": "PreK-2", "topic": "Hundredth day of school", "text": "Describe your favorite activities for the hundredth day of school, or any counting-to-one-hundred celebration, step by step."},
+  {"id": "q079", "grades": "4-6", "topic": "Long division", "text": "How do you teach long division? Your step-by-step method, any memory trick for the steps, the mistakes children make and how you fix them."},
+  {"id": "q080", "grades": "3-6", "topic": "Novel study", "text": "How do you run a book study with a chapter book? What you do before, during and after each chapter, and the questions and projects you use."},
+  {"id": "q081", "grades": "PreK-2", "topic": "Spring lessons", "text": "Describe your favorite spring lessons and activities, step by step, with materials and what children learn."},
+  {"id": "q082", "grades": "3-5", "topic": "States of matter", "text": "Describe a complete lesson on solids, liquids and gases. The experiments or demonstrations, vocabulary, and how children show what they learned."},
+  {"id": "q083", "grades": "4-6", "topic": "Decimals", "text": "How do you teach decimals and how they connect to fractions and money? Describe the steps, the visuals, and the most common confusions."},
+  {"id": "q084", "grades": "K-2", "topic": "Attention and focus", "text": "How do you plan a lesson for a child with a very short attention span? How long is each activity, how do you switch, and what keeps them engaged?"},
+  {"id": "q085", "grades": "4-6", "topic": "Persuasive writing", "text": "How do you teach persuasive or opinion writing? Your steps, an organizer, the transition words you teach, and an example topic with a sample response."},
+  {"id": "q086", "grades": "PreK-2", "topic": "End of year", "text": "Describe your favorite end-of-year activities and how you review everything the child learned."},
+  {"id": "q087", "grades": "K-3", "topic": "Progress tracking", "text": "How do you track a child's progress over weeks and months? Describe the charts or records you keep and how you share them with parents."},
+  {"id": "q088", "grades": "4-6", "topic": "Summarizing", "text": "How do you teach a child to write a short summary of a story or article? Your method, any framework like somebody wanted but so then, and examples."},
+  {"id": "q089", "grades": "K-2", "topic": "Animals", "text": "Describe a complete lesson or unit on animals, such as habitats, baby animals or farm animals. Activities, books, crafts and vocabulary."},
+  {"id": "q090", "grades": "2-5", "topic": "Writing rubric", "text": "How do you grade or give feedback on a child's writing? Describe what you look for, a simple rubric or checklist, and how you explain it to the child."},
+  {"id": "q091", "grades": "5-6", "topic": "Ratios and percents", "text": "How do you teach ratios and percents to older children? Real-life examples, the steps, the visuals, and practice problems."},
+  {"id": "q092", "grades": "K-3", "topic": "Summer practice", "text": "What would you put in a summer practice packet so a child does not lose what they learned? Describe each page or activity, for one grade level."},
+  {"id": "q093", "grades": "PreK-2", "topic": "A game you invented", "text": "Tell me about a learning game you invented. What it teaches, the materials, the exact rules, and how to make it easier or harder."},
+  {"id": "q094", "grades": "K-6", "topic": "New teacher mistakes", "text": "What do most new teachers get wrong about teaching young children to read? What should they do instead? Be specific."},
+  {"id": "q095", "grades": "K-6", "topic": "A child you helped", "text": "Tell me about a child you helped turn around, without using their name. Where they started, exactly what you did week by week, and where they ended up."},
+  {"id": "q096", "grades": "3-5", "topic": "Older struggling reader", "text": "What do you do with an older child, say third or fourth grade, who still reads at a first grade level? How do you teach them without it feeling babyish?"},
+  {"id": "q097", "grades": "K-2", "topic": "Homework help for parents", "text": "What do parents most often do wrong when helping with homework, and what should they do instead? Give the exact advice you would give."},
+  {"id": "q098", "grades": "PreK-K", "topic": "Ready for kindergarten", "text": "What should a child know and be able to do before starting kindergarten? Give me your full checklist, and an activity for each item."},
+  {"id": "q099", "grades": "K-6", "topic": "Teaching tips", "text": "What are your ten best teaching tips that you wish every teacher and parent knew? Explain each one with an example."},
+  {"id": "q100", "grades": "K-6", "topic": "Your teaching story", "text": "Tell me about your teaching career: where you taught, the ages, what you specialize in, and what makes your way of teaching different."}
+];
+
+// ---------- server ----------
+async function apiGet(params) {
+  const r = await fetch(API + '?' + new URLSearchParams(params), { redirect: 'follow' });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'server error');
+  return j;
+}
+async function apiPost(body) {
+  const r = await fetch(API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'server error');
+  return j;
+}
+
+// ---------- state ----------
+let S = store.get('state', null);          // last state from the server
+let local = store.get('local', []);        // actions taken on this phone (may not be on the server yet)
+function saveLocal() { store.set('local', local.slice(-500)); }
+
+async function refresh() {
+  if (!API) return false;
+  try {
+    const j = await apiGet({ action: 'state' });
+    S = j; store.set('state', j);
+    const known = new Set(j.log.map(e => e.cid));
+    // keep local actions the server has not seen yet
+    local = local.filter(a => !known.has(a.cid));
+    saveLocal();
+    return true;
+  } catch (e) { console.warn('refresh failed', e); return false; }
+}
+
+function allLog() {
+  const server = S ? S.log : [];
+  const known = new Set(server.map(e => e.cid));
+  return server.concat(local.filter(a => !known.has(a.cid)));
+}
+const goal = () => 5;
+const questions = () => QUESTIONS;
+function doneToday() {
+  const t = today();
+  return new Set(allLog().filter(e => e.status === 'recorded' && e.day === t).map(e => e.qid)).size;
+}
+function queue() {
+  const log = allLog();
+  const recorded = new Set(log.filter(e => e.status === 'recorded').map(e => e.qid));
+  const lastSkip = new Map();
+  log.filter(e => e.status === 'skipped').forEach(e => lastSkip.set(e.qid, e.at || ''));
+  const todo = questions().filter(q => !recorded.has(q.id));
+  const fresh = todo.filter(q => !lastSkip.has(q.id));
+  const skipped = todo.filter(q => lastSkip.has(q.id)).sort((a, b) => lastSkip.get(a.id) < lastSkip.get(b.id) ? -1 : 1);
+  return fresh.concat(skipped);
+}
+function takesFor(qid) { return allLog().filter(e => e.status === 'recorded' && e.qid === qid).length; }
+
+// ---------- upload queue (IndexedDB, falls back to memory) ----------
+let dbp = null, mem = [];
+function idb() {
+  if (dbp) return dbp;
+  dbp = new Promise((res) => {
+    try {
+      const r = indexedDB.open('lori', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('q', { keyPath: 'cid' });
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => res(null);
+    } catch { res(null); }
+  });
+  return dbp;
+}
+async function tx(mode, fn) {
+  const db = await idb();
+  if (!db) return fn(null);
+  return new Promise((res, rej) => {
+    const t = db.transaction('q', mode);
+    fn(t.objectStore('q'));
+    t.oncomplete = () => res(); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+  });
+}
+async function qAdd(item) {
+  try { await tx('readwrite', st => st ? st.put(item) : mem.push(item)); }
+  catch { mem.push(item); }
+}
+async function qAll() {
+  const db = await idb();
+  let items = [];
+  if (db) {
+    try {
+      items = await new Promise((res, rej) => {
+        const r = db.transaction('q', 'readonly').objectStore('q').getAll();
+        r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error);
+      });
+    } catch { items = []; }
+  }
+  return items.concat(mem).sort((a, b) => a.created - b.created);
+}
+async function qDel(cid) {
+  mem = mem.filter(x => x.cid !== cid);
+  try { await tx('readwrite', st => st && st.delete(cid)); } catch {}
+}
+function b64(blob) {
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.onerror = () => rej(fr.error); fr.readAsDataURL(blob); });
+}
+
+let pumping = false, retryTimer = null, lastErr = '';
+async function pump() {
+  if (pumping || !API) return;
+  pumping = true; clearTimeout(retryTimer);
+  let sent = 0;
+  try {
+    for (const it of await qAll()) {
+      const body = { ...it }; delete body.blob; delete body.created;
+      if (it.action === 'upload') body.data = await b64(it.blob);
+      await apiPost(body);
+      await qDel(it.cid); sent++;
+      showStatus();
+    }
+    lastErr = '';
+  } catch (e) {
+    lastErr = String(e.message || e);
+    retryTimer = setTimeout(pump, 30000);
+  } finally {
+    pumping = false; showStatus();
+    if (sent) refresh().then(() => { if (view === 'admin') renderAdmin(); });
+  }
+}
+addEventListener('online', pump);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pump(); });
+
+async function showStatus() {
+  const el = $('#status'); if (!el) return;
+  const n = (await qAll()).filter(x => x.action === 'upload').length;
+  if (!n) el.textContent = allLog().some(e => e.status === 'recorded') ? 'All your answers are saved.' : '';
+  else if (!navigator.onLine || lastErr) el.textContent = `${n} answer${n > 1 ? 's' : ''} kept safe on this phone. They will send on their own as soon as they can.`;
+  else el.textContent = `Sending ${n} answer${n > 1 ? 's' : ''}…`;
+}
+
+// ---------- speech ----------
+let voice = null;
+function pickVoice() {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  voice = vs.find(v => /Samantha/.test(v.name)) || vs.find(v => v.lang === 'en-US' && v.localService) || vs.find(v => /^en/.test(v.lang)) || null;
+}
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) u.voice = voice;
+    u.rate = 0.92; u.lang = 'en-US';
+    speechSynthesis.speak(u);
+  } catch {}
+}
+function hush() { try { window.speechSynthesis && speechSynthesis.cancel(); } catch {} }
+
+// ---------- recording ----------
+let rec = null, stream = null, chunks = [], recStart = 0, tick = null, wake = null, recMime = '';
+function pickMime() {
+  if (!window.MediaRecorder) return '';
+  for (const m of ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'])
+    if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+  return '';
+}
+const extFor = m => /mp4|aac|m4a/.test(m) ? 'm4a' : /webm/.test(m) ? 'webm' : /ogg/.test(m) ? 'ogg' : /wav/.test(m) ? 'wav' : 'm4a';
+
+async function startRec() {
+  hush();
+  if (!navigator.mediaDevices || !window.MediaRecorder) throw Object.assign(new Error('unsupported'), { code: 'unsupported' });
+  stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const m = pickMime();
+  const opts = { audioBitsPerSecond: 64000 }; if (m) opts.mimeType = m;
+  try { rec = new MediaRecorder(stream, opts); } catch { rec = new MediaRecorder(stream); }
+  recMime = rec.mimeType || m || 'audio/mp4';
+  chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.start(1000);
+  recStart = Date.now();
+  try { wake = await navigator.wakeLock?.request('screen'); } catch {}
+}
+function stopRec() {
+  return new Promise(res => {
+    const seconds = (Date.now() - recStart) / 1000;
+    const finish = () => {
+      try { stream && stream.getTracks().forEach(t => t.stop()); } catch {}
+      try { wake && wake.release(); } catch {}
+      wake = null; stream = null;
+      const blob = new Blob(chunks, { type: recMime.split(';')[0] });
+      rec = null; chunks = [];
+      res({ blob, seconds });
+    };
+    if (!rec || rec.state === 'inactive') return finish();
+    rec.onstop = finish;
+    try { rec.requestData(); } catch {}
+    rec.stop();
+  });
+}
+
+// ---------- Mom's screens ----------
+let view = 'home', cur = null, lastSaved = null;
+
+function header(title, sub) { $('#hello').textContent = title; $('#sub').textContent = sub; }
+function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning, Lori!' : h < 17 ? 'Good afternoon, Lori!' : 'Good evening, Lori!'; }
+function progressHTML() {
+  const n = doneToday(), g = goal();
+  const shown = Math.min(n, g);
+  return `<div class="count">${n >= g ? `${n} answered today` : `Today: ${shown} of ${g} answered`}</div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${shown}"><i style="width:${Math.round(shown / g * 100)}%"></i></div>`;
+}
+
+function renderHome() {
+  view = 'home'; hush();
+  header(greeting(), 'Your questions for today are ready.');
+  const n = doneToday(), g = goal(), left = queue().length;
+  if (!S) {
+    app.innerHTML = `<div class="card center"><p class="q" style="font-size:26px">Getting your questions…</p><p>Please check that your phone is connected to Wi-Fi.</p>
+      <button class="big go" id="retry">Try again</button></div>`;
+    $('#retry').onclick = async () => { app.innerHTML = '<p>Loading…</p>'; await refresh(); renderHome(); };
+    return;
+  }
+  if (!left) {
+    header('Thank you, Lori!', 'You have answered every question.');
+    app.innerHTML = `<div class="card center"><svg class="check">${'<use href="#ok"/>'}</svg><p class="q" style="font-size:28px">You've answered every question we have!</p><p>New questions will appear here when they are added.</p></div><div id="status" class="status"></div>`;
+    showStatus(); return;
+  }
+  const finished = n >= g;
+  app.innerHTML = `${progressHTML()}
+    <div class="card"><p style="margin:0;font-size:21px">${finished
+      ? `You've done today's ${g} questions. Wonderful work! You can stop here, or keep going.`
+      : n ? `Welcome back. You have ${g - n} more question${g - n > 1 ? 's' : ''} today.`
+          : `Today there are ${g} questions. I'll read each one to you. Then you tap the red button and talk, just like you're teaching.`}</p></div>
+    <button class="big ${finished ? 'ghost' : 'go'}" id="start">${finished ? 'Keep going' : n ? 'Continue' : 'Start'} ${icon('arrow')}</button>
+    <div id="status" class="status"></div>`;
+  $('#start').onclick = () => nextQuestion(true);
+  showStatus();
+}
+
+function nextQuestion(readAloud) {
+  const q = queue();
+  if (!q.length) return renderHome();
+  cur = q[0];
+  renderQuestion(readAloud);
+}
+
+function questionHTML() {
+  const n = doneToday(), g = goal();
+  const again = allLog().some(e => e.status === 'recorded' && e.qid === cur.id);
+  const label = again ? 'Recording this answer again' : n < g ? `Question ${n + 1} of ${g}` : `Bonus question ${n - g + 1}`;
+  return `<div class="count">${label}</div>
+    <div class="bar"><i style="width:${Math.round(Math.min(n, g) / g * 100)}%"></i></div>
+    <p class="q" id="qtext">${esc(cur.text)}</p>`;
+}
+
+function renderQuestion(readAloud) {
+  view = 'question';
+  header(greeting(), 'Take your time. Talk like you are teaching.');
+  app.innerHTML = `${questionHTML()}
+    <button class="speak" id="say">${icon('spk')} Read it to me again</button>
+    <p class="tip">Give real examples, the exact words you say to children, and the mistakes they make.</p>
+    <button class="big rec" id="rec">${icon('mic')} Record my answer</button>
+    <button class="link" id="skip">Skip this one for now</button>
+    <div id="msg"></div>
+    <div id="status" class="status"></div>`;
+  $('#say').onclick = () => speak(cur.text);
+  $('#skip').onclick = skip;
+  $('#rec').onclick = beginRecording;
+  showStatus();
+  if (readAloud) speak(cur.text);
+}
+
+async function beginRecording() {
+  const btn = $('#rec'); btn.disabled = true;
+  try {
+    await startRec();
+  } catch (e) {
+    btn.disabled = false;
+    return micHelp(e);
+  }
+  view = 'recording';
+  header('Recording…', 'Tap Done when you have finished.');
+  app.innerHTML = `${questionHTML()}
+    <div class="live" aria-live="polite"><span class="dot"></span><span id="clock">Recording 0:00</span></div>
+    <button class="big done" id="stop">${icon('stop')} Done</button>
+    <button class="link" id="again">Start this answer over</button>`;
+  $('#stop').onclick = finishRecording;
+  $('#again').onclick = async () => { await stopRec(); beginRecordingFresh(); };
+  tick = setInterval(() => {
+    const s = (Date.now() - recStart) / 1000;
+    const c = $('#clock'); if (c) c.textContent = 'Recording ' + mmss(s);
+    if (s >= MAX_SECONDS) finishRecording();
+  }, 500);
+}
+function beginRecordingFresh() { clearInterval(tick); renderQuestion(false); beginRecording(); }
+
+async function finishRecording(note) {
+  if (view !== 'recording') return;
+  view = 'saving'; clearInterval(tick);
+  const { blob, seconds } = await stopRec();
+  if (seconds < 2 || blob.size < 500) {
+    renderQuestion(false);
+    $('#msg').innerHTML = `<div class="card">That recording was too short to keep. Tap the red button when you're ready.</div>`;
+    return;
+  }
+  const take = takesFor(cur.id) + 1;
+  const cid = uid();
+  const entry = { cid, qid: cur.id, day: today(), status: 'recorded', take, at: new Date().toISOString() };
+  local.push(entry); saveLocal();
+  lastSaved = { q: cur, blob };
+  await qAdd({ cid, action: 'upload', created: Date.now(), qid: cur.id, day: entry.day, take,
+    seconds: Math.round(seconds), mime: blob.type || 'audio/mp4', ext: extFor(blob.type), blob,
+    question: cur.text, topic: cur.topic, grades: cur.grades, recordedAt: entry.at });
+  pump();
+  renderSaved(typeof note === 'string' ? note : '');
+}
+
+function renderSaved(note) {
+  view = 'saved';
+  const n = doneToday(), g = goal(), more = queue().length;
+  const reached = n === g;
+  header(reached ? 'All done for today!' : 'Saved!', reached ? 'Thank you, Lori.' : 'That answer is saved.');
+  app.innerHTML = `${progressHTML()}
+    <div class="card center"><svg class="check"><use href="#ok"/></svg>
+      <p class="q" style="font-size:28px;margin:6px 0">${reached ? `That's all ${g} for today. See you tomorrow!` : 'Got it. Thank you!'}</p>
+      ${note ? `<p>${esc(note)}</p>` : ''}</div>
+    ${reached ? '' : more ? `<button class="big go" id="next">Next question ${icon('arrow')}</button>` : `<button class="big go" id="home">Finish ${icon('arrow')}</button>`}
+    <div class="row">
+      <button class="big ghost" id="listen">${icon('play')} Listen</button>
+      <button class="big ghost" id="redo">Redo it</button>
+    </div>
+    ${reached && more ? `<button class="big ghost" id="next">Keep going ${icon('arrow')}</button>` : ''}
+    <audio id="player" class="hidden"></audio>
+    <div id="status" class="status"></div>`;
+  const nx = $('#next'); if (nx) nx.onclick = () => nextQuestion(true);
+  const hm = $('#home'); if (hm) hm.onclick = renderHome;
+  $('#redo').onclick = () => { cur = lastSaved.q; renderQuestion(false); $('#msg').innerHTML = `<div class="card">Your first try is kept too. Tap the red button to record a new answer.</div>`; };
+  $('#listen').onclick = () => {
+    const p = $('#player'); if (!lastSaved) return;
+    if (!p.src) p.src = URL.createObjectURL(lastSaved.blob);
+    p.classList.remove('hidden'); p.controls = true; p.play().catch(() => {});
+  };
+  if (reached) speak(`That's all ${g} for today. See you tomorrow!`);
+  showStatus();
+}
+
+function skip() {
+  const cid = uid();
+  local.push({ cid, qid: cur.id, day: today(), status: 'skipped', at: new Date().toISOString() }); saveLocal();
+  qAdd({ cid, action: 'skip', created: Date.now(), qid: cur.id, day: today(), question: cur.text, topic: cur.topic }).then(pump);
+  nextQuestion(true);
+}
+
+function micHelp(e) {
+  view = 'help';
+  const denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+  header('The microphone needs a yes', 'This only takes a moment.');
+  app.innerHTML = `<div class="card"><p style="margin-top:0;font-size:21px">${denied
+    ? 'Your phone said no to the microphone for this page.'
+    : 'The microphone did not start.'}</p>
+    <ol style="padding-left:24px">
+      <li>Tap the <b>aA</b> or the small page button next to the web address at the top or bottom of Safari.</li>
+      <li>Tap <b>Website Settings</b>.</li>
+      <li>Set <b>Microphone</b> to <b>Allow</b>.</li>
+      <li>Come back and tap the button below.</li>
+    </ol>
+    <p style="color:var(--soft);font-size:16px">${esc(e && (e.name || e.message) || '')}</p></div>
+    <button class="big go" id="back">Try again</button>`;
+  $('#back').onclick = () => renderQuestion(false);
+}
+
+// leaving the app while recording: keep what was said
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && view === 'recording') finishRecording('You left the app, so I saved what you had said so far.');
+});
+
+// ---------- setup screen (no link yet) ----------
+function renderSetup() {
+  view = 'setup';
+  header('Set up Ms Lori\'s questions', 'For the person setting this up.');
+  app.innerHTML = `<div class="card"><p style="margin-top:0">Paste the <b>Web app URL</b> you got when you deployed the Google Apps Script. It ends in <code>/exec</code>.</p>
+    <input type="url" id="u" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+    <button class="big go" id="check">Check it</button><div id="out"></div></div>`;
+  $('#check').onclick = async () => {
+    const m = $('#u').value.trim().match(/\/macros\/s\/([A-Za-z0-9_-]+)\/exec/);
+    const out = $('#out');
+    if (!m) { out.innerHTML = '<p>That does not look like a web app URL ending in /exec.</p>'; return; }
+    out.innerHTML = '<p>Checking…</p>';
+    try {
+      const r = await fetch(`https://script.google.com/macros/s/${m[1]}/exec?action=state`); const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      const base = location.origin + location.pathname;
+      out.innerHTML = `<p>It works. Your Drive is connected.</p>
+        <h3>Mom's link</h3><div class="copybox"><input type="text" readonly value="${esc(base + '#s=' + m[1])}"><button class="small" data-c>Copy</button></div>
+        <h3>Your admin link</h3><div class="copybox"><input type="text" readonly value="${esc(base + '#s=' + m[1] + '&admin')}"><button class="small" data-c>Copy</button></div>
+        <p>Keep both links private: anyone with them can add recordings.</p>`;
+      out.querySelectorAll('[data-c]').forEach(b => b.onclick = () => copy(b.previousElementSibling, b));
+    } catch (e) { out.innerHTML = `<p>Could not reach it: ${esc(e.message)}. Check that "Who has access" is set to "Anyone".</p>`; }
+  };
+}
+function copy(input, btn) {
+  const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1500); };
+  navigator.clipboard?.writeText(input.value).then(done, () => { input.select(); document.execCommand('copy'); done(); });
+}
+
+// ---------- admin ----------
+function renderAdmin() {
+  view = 'admin'; document.body.classList.add('admin');
+  header('Ms Lori: admin', 'Recordings, progress and questions.');
+  if (!S) { app.innerHTML = '<p>Could not load data yet.</p><button class="small" id="r">Refresh</button>'; $('#r').onclick = () => refresh().then(renderAdmin); return; }
+  const log = allLog(), qs = QUESTIONS, byId = new Map(qs.map(q => [q.id, q]));
+  const recs = log.filter(e => e.status === 'recorded');
+  const answered = new Set(recs.map(e => e.qid));
+  const active = qs;
+  const days = new Map(); recs.forEach(e => days.set(e.day, (days.get(e.day) || 0) + 1));
+  const skippedNow = [...new Set(log.filter(e => e.status === 'skipped').map(e => e.qid))].filter(id => !answered.has(id));
+  const secs = recs.reduce((a, e) => a + (+e.seconds || 0), 0);
+  // last 8 weeks calendar, Monday first
+  const cells = []; const d0 = new Date(); d0.setHours(12, 0, 0, 0); d0.setDate(d0.getDate() - ((d0.getDay() + 6) % 7) - 49);
+  for (let i = 0; i < 56; i++) {
+    const d = new Date(d0); d.setDate(d0.getDate() + i);
+    const k = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`, c = days.get(k) || 0;
+    if (k > today()) { cells.push('<div style="visibility:hidden"></div>'); continue; }
+    cells.push(`<div class="${c >= goal() ? 'l2' : c ? 'l1' : ''} ${k === today() ? 'today' : ''}" title="${k}: ${c}">${d.getDate()}</div>`);
+  }
+  const dayKeys = [...new Set(recs.map(e => e.day))].sort().reverse();
+  app.innerHTML = `
+    <div class="stats">
+      <div class="stat"><b>${answered.size}</b><span>of ${active.length} questions answered</span></div>
+      <div class="stat"><b>${days.size}</b><span>days recorded</span></div>
+      <div class="stat"><b>${doneToday()}</b><span>answered today</span></div>
+      <div class="stat"><b>${Math.round(secs / 60)}</b><span>minutes of recordings</span></div>
+    </div>
+    <p><a href="${esc(S.folderUrl)}" target="_blank" rel="noopener">Open the Drive folder</a> · <button class="small" id="r">Refresh</button></p>
+    <h2>Last 8 weeks</h2>
+    <div class="cal">${['M','T','W','T','F','S','S'].map(x => `<div style="background:none">${x}</div>`).join('')}${cells.join('')}</div>
+    <p style="font-size:15px;color:var(--soft)">Light green: some answers. Dark green: daily goal met.</p>
+    <h2>Recordings</h2>
+    ${dayKeys.length ? dayKeys.map(k => `<h3>${esc(k)}</h3>` + recs.filter(e => e.day === k).map(e => {
+      const q = byId.get(e.qid);
+      return `<div class="item"><div><b>${esc(e.qid)}</b> · ${esc(q ? q.topic : '')}${e.take > 1 ? ` · take ${esc(e.take)}` : ''}</div>
+        <div>${esc(q ? q.text : '')}</div>
+        <div class="meta">${e.seconds ? esc(mmss(e.seconds)) : ''} ${e.fileId ? '' : '· not uploaded yet'}</div>
+        <div class="acts">${e.fileId ? `<button class="small" data-play="${esc(e.fileId)}">Play</button><a href="${esc(e.url)}" target="_blank" rel="noopener">Open in Drive</a>` : ''}</div></div>`;
+    }).join('')).join('') : '<p>No recordings yet.</p>'}
+    <h2>Skipped, will come back later</h2>
+    ${skippedNow.length ? skippedNow.map(id => `<div class="item"><div><b>${esc(id)}</b> · ${esc(byId.get(id)?.text || '')}</div></div>`).join('') : '<p>None.</p>'}
+    <h2>Coming up next</h2>
+    ${queue().slice(0, 10).map(q => `<div class="item"><div><b>${esc(q.id)}</b> · ${esc(q.grades)} · ${esc(q.topic)}</div><div>${esc(q.text)}</div></div>`).join('')}
+    <h2>Links</h2>
+    <h3>Mom's link</h3><div class="copybox"><input type="text" readonly value="${esc(location.origin + location.pathname + '#s=' + sid)}"><button class="small" data-c>Copy</button></div>
+    <div id="status" class="status"></div>`;
+  $('#r').onclick = () => { app.style.opacity = .5; refresh().then(() => { app.style.opacity = 1; renderAdmin(); }); };
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => copy(b.previousElementSibling, b));
+  app.querySelectorAll('[data-play]').forEach(b => b.onclick = async () => {
+    b.textContent = 'Loading…'; b.disabled = true;
+    try {
+      const j = await apiGet({ action: 'audio', id: b.dataset.play });
+      const bytes = Uint8Array.from(atob(j.data), c => c.charCodeAt(0));
+      const a = document.createElement('audio'); a.controls = true;
+      a.src = URL.createObjectURL(new Blob([bytes], { type: j.mime }));
+      b.replaceWith(a); a.play().catch(() => {});
+    } catch (e) { b.textContent = 'Could not load'; }
+  });
+  showStatus();
+}
+
+// ---------- start ----------
+(async () => {
+  if (!API) return renderSetup();
+  if (isAdmin) { if (S) renderAdmin(); await refresh(); renderAdmin(); pump(); return; }
+  if (S) renderHome();
+  await refresh();
+  if (view === 'home') renderHome();
+  pump();
+})();
+}
+</script>
+</body>
+</html>
