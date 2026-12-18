@@ -48,6 +48,8 @@ def load_questions():
             for i, t in enumerate(texts, 1):
                 qs['%s-f%d' % (pid, i)] = {'id': '%s-f%d' % (pid, i), 'parent': pid, 'topic': p['topic'],
                                             'grades': p['grades'], 'text': t, 'main_question': p['text']}
+    qs['consent01'] = {'id': 'consent01', 'topic': 'Voice permission', 'grades': 'n/a',
+                       'text': "I'm Lori, and I agree to have my voice cloned with HeyGen for my Learn with Ms. Lori videos."}
     return qs
 
 

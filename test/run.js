@@ -13,7 +13,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.goto(B + '#s=TESTID&api=' + API);
   await p.waitForSelector('#start'); await shot(p, '01-home');
   await p.click('#start');
-  await p.waitForSelector('#rec'); await shot(p, '02-question');
+  await p.waitForSelector('#rec');
+  if ((await p.textContent('.count')).includes('One quick thing')) { await p.click('#skip'); await p.waitForSelector('#rec'); } // consent: covered in followups.js
+  await shot(p, '02-question');
   const q1 = await p.textContent('#qtext');
   // skip the first question
   await p.click('#skip'); await p.waitForSelector('#rec');
