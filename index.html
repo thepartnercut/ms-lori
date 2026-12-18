@@ -216,6 +216,36 @@ const QUESTIONS = [
   {"id": "q100", "grades": "K-6", "topic": "Your teaching story", "text": "Tell me about your teaching career: where you taught, the ages, what you specialize in, and what makes your way of teaching different."}
 ];
 
+// Follow-up questions, asked one by one right after she answers the main question.
+// Their voice clips are audio/qNNN-fN.mp3. Ids qNNN-fN must never be reused for different text.
+const FOLLOWUPS = {
+  "q001": ["Let's go step by step. What is the very first thing you say to the children, word for word, and what do they do?", "What materials do you set out, and how many of each?", "What mistakes do children make during this lesson, and what do you say to fix each one?", "At the end, how do you check that each child really learned it?"],
+  "q002": ["Tell me about your mystery bag. Which letter do you start with, which objects go in the bag, and what do you say as you pull each one out?", "Which letters do you teach first, second and third, and why that order?", "What do the children do with their hands to learn a letter? Walk me through it step by step.", "Which nursery rhymes and songs do you use? Please say or sing a few of them for me."],
+  "q003": ["Walk me through the first lesson with Unifix cubes, step by step. What do you say, and what does the child do?", "How do you teach a child to touch each object only once? What exact words do you use?", "What mistakes do children make when they count, like skipping or counting twice, and how do you fix each one?", "How do the number cards work? Describe what is on them and the game or activity you play with them."],
+  "q004": ["What goes in your sound mystery bag, and what exactly do you say when you play that game?", "Tell me about the recordings of sounds. Which sounds do you use, and how do you make it harder over time?", "How do you move from everyday sounds to the sounds inside words, like the first sound in sun? Give me the steps and example words.", "What do you do with a child who cannot hear the sounds yet?"],
+  "q005": ["Please sing or say your good morning song for me, and the song you use to greet each child by name.", "Walk me through the calendar time. What do the children do, which songs do you sing for the days and months, and what do you say?", "How do you introduce the topic of the day? Give me an example from a real week.", "What do you do when a child will not join in, or the group gets restless?"],
+  "q006": ["How do you show a child blending with pictures? Walk me through one word step by step, with exactly what you say.", "What are the first ten words you use for blending, in order?", "When a child can say c, a, t but cannot put it together, what exactly do you do and say?", "Do you use hand motions, sliding a finger, or any other trick for blending? Describe it."],
+  "q007": ["Do you have rhymes for writing each number? Please say them for one to ten.", "What hands-on activities do you use to learn the numbers, from first to last?", "What do you do when a child writes a number backwards, like a backwards 3 or 7?", "How do you check that a child knows all ten numbers?"],
+  "q008": ["Why do children mix up b and d? Explain it the way you would to a parent.", "Tell me each trick you use, like the bed trick, and exactly what you say.", "What activity or practice page do you use to fix it? Describe it item by item.", "How long does it usually take, and how do you know the problem is fixed?"],
+  "q009": ["What is the first step, before the child writes their name at all?", "Walk me through each stage, from tracing to writing it alone. What do you say at each stage?", "Which materials do you use, like name cards, play dough or sand?", "What are the most common mistakes, like all capital letters, and how do you correct each one?"],
+  "q010": ["What is the very first thing you check, and exactly how do you do it?", "List the checks in order after that, and what you use for each one.", "How do you write down what you find?", "Based on the results, how do you decide what to teach in the second session?"],
+  "q011": ["How do you first introduce rhyming? Tell me exactly what you say.", "Give me the first word pairs you use, and any rhyming songs or books.", "Describe a rhyming game step by step, with the rules.", "What do you do for a child who just cannot hear rhymes yet?"],
+  "q012": ["What is the first thing you say in this lesson, word for word?", "Which objects do you use, and what do the children do with them?", "Describe the practice page: what is on it, problem by problem.", "What mistakes do children make with adding, and how do you fix them?"],
+  "q013": ["Please list the first twenty sight words you teach, in order.", "How do you introduce one new sight word? Walk me through it step by step.", "Describe your first sight word game, with the rules and materials.", "Describe a second game or activity, and how you check which words a child knows."],
+  "q014": ["Which shapes do you teach, and in what order?", "What do you say about each shape to help children remember it?", "Describe the hands-on activities step by step, with the materials.", "How do you check that each child knows the shapes?"],
+  "q015": ["What do you always do in the first five or ten minutes, and why?", "What happens in the middle of the hour? Give the parts in order with times.", "How do you end the session, and what do you tell the parent?", "What do you bring with you to every session?"],
+  "q016": ["Which vowel do you teach first, and what order do the others follow?", "Give me your first word list for short a.", "Describe the activities you use with these words, step by step.", "How do you know a child is ready to move on to the next vowel?"],
+  "q017": ["What is the very first pattern activity you do, and what do you say?", "Describe the activities from easiest to hardest.", "What exact questions do you ask while the child works on a pattern?", "What mistakes do children make with patterns, and how do you help?"],
+  "q018": ["What is the first step to teach a child to break a word into sounds?", "Do you use boxes, counters or fingers? Describe exactly how they work.", "Give me the first example words you use, in order.", "What do you do when a child leaves out a sound, like the middle vowel?"],
+  "q019": ["Which words do you teach first: more, less, same, or bigger and smaller? What do you say?", "Describe two hands-on activities for comparing, step by step.", "What is your short check to see if a child understands?", "What confuses children here, and how do you clear it up?"],
+  "q020": ["Which book or pictures do you use for feelings, and what do you say about them?", "What do the children make or do in this lesson? Step by step.", "What words do you teach children to use when they are upset?", "What do you do in the moment when a child is having big feelings?"],
+  "q021": ["Which picture book did you pick, and why that one?", "What exactly do you ask before you start reading?", "What do you ask during the reading, and where do you stop?", "What do you ask and do after reading?"],
+  "q022": ["Tell me the first subtraction story problems you use, word for word.", "Which objects do you use, and what does the child do with them?", "What mistakes do children make with subtraction, and how do you fix each one?", "How do you connect subtraction to adding?"],
+  "q023": ["In what order do you teach the letters, and why?", "What words do you say while forming a letter? Give me a few letters as examples.", "How do you teach a good pencil grip, step by step?", "What do you do for a child with a poor grip?"],
+  "q024": ["Name your favorite fine motor activity and describe exactly what the child does.", "Describe three or four more activities, with the materials for each.", "How do you know a child's hands are ready for writing?", "Which household items do you use that parents could find at home?"],
+  "q025": ["How do you introduce making ten? What do you say and use?", "Describe the game you play, with the rules and materials.", "List practice problems you would put on a worksheet.", "What mistakes do children make with number bonds, and how do you fix them?"]
+};
+
 // ---------- server ----------
 async function apiGet(params) {
   const r = await fetch(API + '?' + new URLSearchParams(params), { redirect: 'follow' });
@@ -256,19 +286,33 @@ function allLog() {
 }
 const goal = () => 5;
 const questions = () => QUESTIONS;
+const isFollow = id => /-f\d+$/.test(id);
+const QBYID = new Map(QUESTIONS.map(q => [q.id, q]));
+function followupsOf(q) {
+  return (FOLLOWUPS[q.id] || []).map((text, i, all) => ({ id: `${q.id}-f${i + 1}`, parent: q.id, followup: true, n: i + 1, of: all.length,
+    text, topic: q.topic, grades: q.grades }));
+}
+const ALL_ITEMS = new Map(QUESTIONS.flatMap(q => [q, ...followupsOf(q)]).map(q => [q.id, q]));
+// the daily goal counts main questions only; follow-ups are extra detail on the same question
 function doneToday() {
   const t = today();
-  return new Set(allLog().filter(e => e.status === 'recorded' && e.day === t).map(e => e.qid)).size;
+  return new Set(allLog().filter(e => e.status === 'recorded' && e.day === t && !isFollow(e.qid)).map(e => e.qid)).size;
 }
 function queue() {
   const log = allLog();
   const recorded = new Set(log.filter(e => e.status === 'recorded').map(e => e.qid));
   const lastSkip = new Map();
   log.filter(e => e.status === 'skipped').forEach(e => lastSkip.set(e.qid, e.at || ''));
+  // follow-ups of questions she has answered come first, in the order she answered them; a skipped follow-up is not asked again
+  const firstAnswer = new Map();
+  log.filter(e => e.status === 'recorded' && !isFollow(e.qid)).forEach(e => { if (!firstAnswer.has(e.qid)) firstAnswer.set(e.qid, e.at || ''); });
+  const pending = [...firstAnswer.keys()].sort((a, b) => firstAnswer.get(a) < firstAnswer.get(b) ? -1 : firstAnswer.get(a) > firstAnswer.get(b) ? 1 : 0)
+    .flatMap(id => QBYID.has(id) ? followupsOf(QBYID.get(id)) : [])
+    .filter(f => !recorded.has(f.id) && !lastSkip.has(f.id));
   const todo = questions().filter(q => !recorded.has(q.id));
   const fresh = todo.filter(q => !lastSkip.has(q.id));
   const skipped = todo.filter(q => lastSkip.has(q.id)).sort((a, b) => lastSkip.get(a.id) < lastSkip.get(b.id) ? -1 : 1);
-  return fresh.concat(skipped);
+  return pending.concat(fresh, skipped);
 }
 function takesFor(qid) { return allLog().filter(e => e.status === 'recorded' && e.qid === qid).length; }
 
@@ -478,7 +522,9 @@ function nextQuestion(readAloud) {
 function questionHTML() {
   const n = doneToday(), g = goal();
   const again = allLog().some(e => e.status === 'recorded' && e.qid === cur.id);
-  const label = again ? 'Recording this answer again' : n < g ? `Question ${n + 1} of ${g}` : `Bonus question ${n - g + 1}`;
+  const label = again ? 'Recording this answer again'
+    : cur.followup ? `A little more about this (${cur.n} of ${cur.of})`
+    : n < g ? `Question ${n + 1} of ${g}` : `Bonus question ${n - g + 1}`;
   return `<div class="count">${label}</div>
     <div class="bar"><i style="width:${Math.round(Math.min(n, g) / g * 100)}%"></i></div>
     <p class="q" id="qtext">${esc(cur.text)}</p>`;
@@ -489,9 +535,9 @@ function renderQuestion(readAloud) {
   header(greeting(), 'Take your time. Talk like you are teaching.');
   app.innerHTML = `${questionHTML()}
     <button class="speak" id="say">${icon('spk')} Read it to me again</button>
-    <p class="tip">Give real examples, the exact words you say to children, and the mistakes they make.</p>
+    <p class="tip">${cur.followup ? 'Take as long as you like. Every detail helps.' : 'Give real examples, the exact words you say to children, and the mistakes they make.'}</p>
     <button class="big rec" id="rec">${icon('mic')} Record my answer</button>
-    <button class="link" id="skip">Skip this one for now</button>
+    <button class="link" id="skip">${cur.followup ? 'Skip this one' : 'Skip this one for now'}</button>
     <div id="msg"></div>
     <div id="status" class="status"></div>`;
   $('#say').onclick = () => say(cur.id, cur.text);
@@ -548,14 +594,17 @@ async function finishRecording(note) {
 
 function renderSaved(note) {
   view = 'saved';
-  const n = doneToday(), g = goal(), more = queue().length;
-  const reached = n === g;
+  const n = doneToday(), g = goal(), upNext = queue(), more = upNext.length;
+  const nextIsMore = !!(upNext[0] && upNext[0].followup);
+  const reached = n === g && !nextIsMore;
   header(reached ? 'All done for today!' : 'Saved!', reached ? 'Thank you, Lori.' : 'That answer is saved.');
   app.innerHTML = `${progressHTML()}
     <div class="card center"><svg class="check"><use href="#ok"/></svg>
       <p class="q" style="font-size:28px;margin:6px 0">${reached ? `That's all ${g} for today. See you tomorrow!` : 'Got it. Thank you!'}</p>
+      ${nextIsMore ? `<p style="font-size:21px;margin:6px 0">I have ${upNext[0].n === 1 ? 'a few more questions' : 'another question'} about this one.</p>` : ''}
       ${note ? `<p>${esc(note)}</p>` : ''}</div>
-    ${reached ? '' : more ? `<button class="big go" id="next">Next question ${icon('arrow')}</button>` : `<button class="big go" id="home">Finish ${icon('arrow')}</button>`}
+    ${reached ? '' : more ? `<button class="big go" id="next">${nextIsMore ? 'Keep going' : 'Next question'} ${icon('arrow')}</button>` : `<button class="big go" id="home">Finish ${icon('arrow')}</button>`}
+    ${nextIsMore ? `<button class="link" id="moveon">Move on to a new question</button>` : ''}
     <div class="row">
       <button class="big ghost" id="listen">${icon('play')} Listen</button>
       <button class="big ghost" id="redo">Redo it</button>
@@ -564,6 +613,7 @@ function renderSaved(note) {
     <audio id="player" class="hidden"></audio>
     <div id="status" class="status"></div>`;
   const nx = $('#next'); if (nx) nx.onclick = () => nextQuestion(true);
+  const mo = $('#moveon'); if (mo) mo.onclick = () => { skipFollowupsOf(upNext[0].parent); const q2 = queue(); (doneToday() === g && !(q2[0] && q2[0].followup)) ? renderHome() : nextQuestion(true); };
   const hm = $('#home'); if (hm) hm.onclick = renderHome;
   $('#redo').onclick = () => { cur = lastSaved.q; renderQuestion(false); $('#msg').innerHTML = `<div class="card">Your first try is kept too. Tap the red button to record a new answer.</div>`; };
   $('#listen').onclick = () => {
@@ -575,12 +625,13 @@ function renderSaved(note) {
   showStatus();
 }
 
-function skip() {
+function markSkipped(q) {
   const cid = uid();
-  local.push({ cid, qid: cur.id, day: today(), status: 'skipped', at: new Date().toISOString() }); saveLocal();
-  if (!isDemo) qAdd({ cid, action: 'skip', created: Date.now(), qid: cur.id, day: today(), question: cur.text, topic: cur.topic }).then(pump);
-  nextQuestion(true);
+  local.push({ cid, qid: q.id, day: today(), status: 'skipped', at: new Date().toISOString() }); saveLocal();
+  if (!isDemo) qAdd({ cid, action: 'skip', created: Date.now(), qid: q.id, day: today(), question: q.text, topic: q.topic }).then(pump);
 }
+function skip() { markSkipped(cur); nextQuestion(true); }
+function skipFollowupsOf(parentId) { queue().filter(q => q.parent === parentId).forEach(markSkipped); }
 
 function micHelp(e) {
   view = 'help';
@@ -641,12 +692,13 @@ function renderAdmin() {
   view = 'admin'; document.body.classList.add('admin');
   header('Ms Lori: admin', 'Recordings, progress and questions.');
   if (!S) { app.innerHTML = '<p>Could not load data yet.</p><button class="small" id="r">Refresh</button>'; $('#r').onclick = () => refresh().then(renderAdmin); return; }
-  const log = allLog(), qs = QUESTIONS, byId = new Map(qs.map(q => [q.id, q]));
+  const log = allLog(), qs = QUESTIONS, byId = ALL_ITEMS;
   const recs = log.filter(e => e.status === 'recorded');
-  const answered = new Set(recs.map(e => e.qid));
+  const answered = new Set(recs.filter(e => !isFollow(e.qid)).map(e => e.qid));
+  const followAnswered = new Set(recs.filter(e => isFollow(e.qid)).map(e => e.qid)).size;
   const active = qs;
-  const days = new Map(); recs.forEach(e => days.set(e.day, (days.get(e.day) || 0) + 1));
-  const skippedNow = [...new Set(log.filter(e => e.status === 'skipped').map(e => e.qid))].filter(id => !answered.has(id));
+  const days = new Map(); recs.filter(e => !isFollow(e.qid)).forEach(e => days.set(e.day, (days.get(e.day) || 0) + 1));
+  const skippedNow = [...new Set(log.filter(e => e.status === 'skipped' && !isFollow(e.qid)).map(e => e.qid))].filter(id => !answered.has(id));
   const secs = recs.reduce((a, e) => a + (+e.seconds || 0), 0);
   // last 8 weeks calendar, Monday first
   const cells = []; const d0 = new Date(); d0.setHours(12, 0, 0, 0); d0.setDate(d0.getDate() - ((d0.getDay() + 6) % 7) - 49);
@@ -660,6 +712,7 @@ function renderAdmin() {
   app.innerHTML = `
     <div class="stats">
       <div class="stat"><b>${answered.size}</b><span>of ${active.length} questions answered</span></div>
+      <div class="stat"><b>${followAnswered}</b><span>follow-ups answered</span></div>
       <div class="stat"><b>${days.size}</b><span>days recorded</span></div>
       <div class="stat"><b>${doneToday()}</b><span>answered today</span></div>
       <div class="stat"><b>${Math.round(secs / 60)}</b><span>minutes of recordings</span></div>
@@ -671,7 +724,7 @@ function renderAdmin() {
     <h2>Recordings</h2>
     ${dayKeys.length ? dayKeys.map(k => `<h3>${esc(k)}</h3>` + recs.filter(e => e.day === k).map(e => {
       const q = byId.get(e.qid);
-      return `<div class="item"><div><b>${esc(e.qid)}</b> · ${esc(q ? q.topic : '')}${e.take > 1 ? ` · take ${esc(e.take)}` : ''}</div>
+      return `<div class="item"><div><b>${esc(e.qid)}</b> · ${esc(q ? q.topic : '')}${q && q.followup ? ` · follow-up ${q.n} of ${q.of}` : ''}${e.take > 1 ? ` · take ${esc(e.take)}` : ''}</div>
         <div>${esc(q ? q.text : '')}</div>
         <div class="meta">${e.seconds ? esc(mmss(e.seconds)) : ''} ${e.fileId ? '' : '· not uploaded yet'}</div>
         <div class="acts">${e.fileId ? `<button class="small" data-play="${esc(e.fileId)}">Play</button><a href="${esc(e.url)}" target="_blank" rel="noopener">Open in Drive</a>` : ''}</div></div>`;

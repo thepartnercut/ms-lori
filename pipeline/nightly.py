@@ -29,7 +29,8 @@ TEACHING_TERMS = ('Unifix cubes, one-to-one correspondence, manipulatives, phone
 
 
 def load_questions():
-    """The 100 questions live in index.html as a JS array of JSON objects, one per line."""
+    """The questions live in index.html: QUESTIONS (one JSON object per line) and FOLLOWUPS
+    ("qNNN": [follow-up texts], ids qNNN-f1, qNNN-f2, ...)."""
     html = (REPO / 'index.html').read_text(encoding='utf-8')
     block = html[html.index('const QUESTIONS = ['):]
     block = block[:block.index('\n];')]
@@ -39,6 +40,14 @@ def load_questions():
         if line.startswith('{"id"'):
             q = json.loads(line)
             qs[q['id']] = q
+    if 'const FOLLOWUPS = {' in html:
+        fb = html[html.index('const FOLLOWUPS = {') + len('const FOLLOWUPS = '):]
+        fb = fb[:fb.index('\n};') + 2]
+        for pid, texts in json.loads(fb).items():
+            p = qs[pid]
+            for i, t in enumerate(texts, 1):
+                qs['%s-f%d' % (pid, i)] = {'id': '%s-f%d' % (pid, i), 'parent': pid, 'topic': p['topic'],
+                                            'grades': p['grades'], 'text': t, 'main_question': p['text']}
     return qs
 
 
@@ -85,7 +94,7 @@ def transcript_text(rec, q, words):
     mins = round((rec.get('seconds') or 0) / 60)
     head = [
         'Question %s (%s, grades %s):' % (rec['qid'], q.get('topic', ''), q.get('grades', '')) if q else 'Question %s:' % rec['qid'],
-        q.get('text', '') if q else '',
+        ('(Follow-up %s to: %s)\n' % (rec['qid'].split('-f')[1], q['main_question']) if q.get('parent') else '') + q.get('text', '') if q else '',
         '',
         'Recorded %s, take %s%s.' % (rec['day'], rec.get('take', 1), ', about %d minute%s' % (mins, '' if mins == 1 else 's') if mins else ''),
         'Audio file: %s' % rec['file'],
@@ -135,7 +144,7 @@ def rebuild_library_md(lib, idx, questions):
              '%d answers transcribed. Updated %s.' % (len(idx['done']), dt.datetime.now().strftime('%Y-%m-%d %H:%M')), '']
     for (topic, grades), items in sorted(by_topic.items(), key=lambda kv: min(i['qid'] for i in kv[1])):
         lines += ['## %s (%s)' % (topic, grades), '']
-        for d in sorted(items, key=lambda i: (i['qid'], i['day'], i['take'])):
+        for d in sorted(items, key=lambda i: (i['qid'].split('-f')[0], int(i['qid'].split('-f')[1]) if '-f' in i['qid'] else 0, i['day'], i['take'])):
             body = (lib / 'transcripts' / d['transcript']).read_text().split("Ms Lori's answer:\n\n", 1)[-1].strip()
             lines += ['### %s, %s, take %s' % (d['qid'], d['day'], d['take']), '', '> ' + d['question'], '', body, '']
     (lib / 'library.md').write_text('\n'.join(lines))
@@ -164,7 +173,7 @@ def run(exec_url, lib, model_name='small.en', limit=None, transcriber=None, log=
             with tempfile.NamedTemporaryFile(suffix='.' + ext) as f:
                 f.write(base64.b64decode(audio['data'])); f.flush()
                 started = time.time()
-                prompt = ('Ms Lori, a veteran early childhood teacher, answers: ' + q.get('text', '') +
+                prompt = ('Ms Lori, a veteran early childhood teacher, answers: ' + q.get('main_question', '') + ' ' + q.get('text', '') +
                           ' Terms she may use: ' + TEACHING_TERMS)
                 words = transcriber(f.name, prompt)
             (lib / 'transcripts' / (name + '.txt')).write_text(transcript_text(r, q, words))

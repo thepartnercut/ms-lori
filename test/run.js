@@ -33,10 +33,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     if (i === 2) { // simulate an outage for the next upload
       await fetch(B + '__fail?n=3');
     }
-    if (i < 4) { await p.click('#next'); await p.waitForSelector('#rec'); }
+    // skip the follow-up questions here (test/followups.js covers them)
+    if (i < 4) { await p.click((await p.$('#moveon')) ? '#moveon' : '#next'); await p.waitForSelector('#rec'); }
+    else if (await p.$('#moveon')) { await p.click('#moveon'); await p.waitForSelector('#start'); }
   }
   await shot(p, '05-done-for-today');
-  console.log('done text:', (await p.textContent('.card')).trim().replace(/\s+/g, ' '));
+  console.log('done text:', (await p.textContent('.card')).trim().replace(/\s+/g, ' '), '| button:', (await p.textContent('#start')).trim());
   // wait for retries (30 s) to push everything up
   await sleep(36000);
   let st = await (await fetch(B + '__state')).json();
