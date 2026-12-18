@@ -23,6 +23,9 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')  # plain HTTPS download (the Xe
 
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_LIBRARY = '/mnt/project-files/ms-lori-library'
+# Helps Whisper spell classroom words correctly (e.g. it heard "uni-fix" and "one and one correspondence").
+TEACHING_TERMS = ('Unifix cubes, one-to-one correspondence, manipulatives, phonemic awareness, phonics, '
+                  'CVC words, sight words, Elkonin boxes, ten frames, circle time, centers, rhyming.')
 
 
 def load_questions():
@@ -120,7 +123,7 @@ class Transcriber:
     def __call__(self, audio_path, prompt):
         segments, info = self.model.transcribe(
             str(audio_path), language='en', beam_size=5, vad_filter=True,
-            initial_prompt=prompt[:600], condition_on_previous_text=True)
+            initial_prompt=prompt[-800:], condition_on_previous_text=True)
         return paragraphs(list(segments))
 
 
@@ -161,7 +164,8 @@ def run(exec_url, lib, model_name='small.en', limit=None, transcriber=None, log=
             with tempfile.NamedTemporaryFile(suffix='.' + ext) as f:
                 f.write(base64.b64decode(audio['data'])); f.flush()
                 started = time.time()
-                prompt = 'Ms Lori, a veteran early childhood teacher, answers: ' + q.get('text', '')
+                prompt = ('Ms Lori, a veteran early childhood teacher, answers: ' + q.get('text', '') +
+                          ' Terms she may use: ' + TEACHING_TERMS)
                 words = transcriber(f.name, prompt)
             (lib / 'transcripts' / (name + '.txt')).write_text(transcript_text(r, q, words))
             idx['done'][r['fileId']] = {
