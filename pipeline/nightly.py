@@ -40,6 +40,13 @@ def load_questions():
         if line.startswith('{"id"'):
             q = json.loads(line)
             qs[q['id']] = q
+    if 'const SPECIAL = [' in html:  # one-off requests such as the voice permission (v001)
+        sb = html[html.index('const SPECIAL = ['):]
+        for line in sb[:sb.index('\n];')].splitlines():
+            line = line.strip().rstrip(',')
+            if line.startswith('{"id"'):
+                q = json.loads(line)
+                qs[q['id']] = q
     if 'const FOLLOWUPS = {' in html:
         fb = html[html.index('const FOLLOWUPS = {') + len('const FOLLOWUPS = '):]
         fb = fb[:fb.index('\n};') + 2]

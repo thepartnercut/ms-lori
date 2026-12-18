@@ -246,6 +246,12 @@ const FOLLOWUPS = {
   "q025": ["How do you introduce making ten? What do you say and use?", "Describe the game you play, with the rules and materials.", "List practice problems you would put on a worksheet.", "What mistakes do children make with number bonds, and how do you fix them?"]
 };
 
+// One-off requests that go to the very top of her list, ahead of everything else.
+// They do not count toward the daily 5. Voice clip: audio/<id>.mp3. Never reuse an id for different text.
+const SPECIAL = [
+  {"id": "v001", "grades": "", "topic": "Permission to use your voice", "text": "One quick favour. Tap the red button and read this out loud: \u201cMy name is (say your full name). Today is (say the date). I give my family permission to make a copy of my voice with HeyGen, so videos for Learn with Ms. Lori can be made in my own voice. I will see each video before anyone else does.\u201d"}
+];
+
 // ---------- server ----------
 async function apiGet(params) {
   const r = await fetch(API + '?' + new URLSearchParams(params), { redirect: 'follow' });
@@ -287,16 +293,18 @@ function allLog() {
 const goal = () => 5;
 const questions = () => QUESTIONS;
 const isFollow = id => /-f\d+$/.test(id);
+const isSpecial = id => SPECIAL.some(x => x.id === id);
+const isMain = id => !isFollow(id) && !isSpecial(id);
 const QBYID = new Map(QUESTIONS.map(q => [q.id, q]));
 function followupsOf(q) {
   return (FOLLOWUPS[q.id] || []).map((text, i, all) => ({ id: `${q.id}-f${i + 1}`, parent: q.id, followup: true, n: i + 1, of: all.length,
     text, topic: q.topic, grades: q.grades }));
 }
-const ALL_ITEMS = new Map(QUESTIONS.flatMap(q => [q, ...followupsOf(q)]).map(q => [q.id, q]));
+const ALL_ITEMS = new Map(SPECIAL.map(q => ({ ...q, special: true })).concat(QUESTIONS.flatMap(q => [q, ...followupsOf(q)])).map(q => [q.id, q]));
 // the daily goal counts main questions only; follow-ups are extra detail on the same question
 function doneToday() {
   const t = today();
-  return new Set(allLog().filter(e => e.status === 'recorded' && e.day === t && !isFollow(e.qid)).map(e => e.qid)).size;
+  return new Set(allLog().filter(e => e.status === 'recorded' && e.day === t && isMain(e.qid)).map(e => e.qid)).size;
 }
 function queue() {
   const log = allLog();
@@ -305,14 +313,16 @@ function queue() {
   log.filter(e => e.status === 'skipped').forEach(e => lastSkip.set(e.qid, e.at || ''));
   // follow-ups of questions she has answered come first, in the order she answered them; a skipped follow-up is not asked again
   const firstAnswer = new Map();
-  log.filter(e => e.status === 'recorded' && !isFollow(e.qid)).forEach(e => { if (!firstAnswer.has(e.qid)) firstAnswer.set(e.qid, e.at || ''); });
+  log.filter(e => e.status === 'recorded' && isMain(e.qid)).forEach(e => { if (!firstAnswer.has(e.qid)) firstAnswer.set(e.qid, e.at || ''); });
   const pending = [...firstAnswer.keys()].sort((a, b) => firstAnswer.get(a) < firstAnswer.get(b) ? -1 : firstAnswer.get(a) > firstAnswer.get(b) ? 1 : 0)
     .flatMap(id => QBYID.has(id) ? followupsOf(QBYID.get(id)) : [])
     .filter(f => !recorded.has(f.id) && !lastSkip.has(f.id));
   const todo = questions().filter(q => !recorded.has(q.id));
   const fresh = todo.filter(q => !lastSkip.has(q.id));
   const skipped = todo.filter(q => lastSkip.has(q.id)).sort((a, b) => lastSkip.get(a.id) < lastSkip.get(b.id) ? -1 : 1);
-  return pending.concat(fresh, skipped);
+  // special requests (like the voice permission) come first; if she skips one it waits at the end
+  const specials = SPECIAL.filter(x => !recorded.has(x.id)).map(x => ALL_ITEMS.get(x.id));
+  return specials.filter(x => !lastSkip.has(x.id)).concat(pending, fresh, skipped, specials.filter(x => lastSkip.has(x.id)));
 }
 function takesFor(qid) { return allLog().filter(e => e.status === 'recorded' && e.qid === qid).length; }
 
@@ -523,6 +533,7 @@ function questionHTML() {
   const n = doneToday(), g = goal();
   const again = allLog().some(e => e.status === 'recorded' && e.qid === cur.id);
   const label = again ? 'Recording this answer again'
+    : cur.special ? 'One quick favour'
     : cur.followup ? `A little more about this (${cur.n} of ${cur.of})`
     : n < g ? `Question ${n + 1} of ${g}` : `Bonus question ${n - g + 1}`;
   return `<div class="count">${label}</div>
@@ -535,7 +546,7 @@ function renderQuestion(readAloud) {
   header(greeting(), 'Take your time. Talk like you are teaching.');
   app.innerHTML = `${questionHTML()}
     <button class="speak" id="say">${icon('spk')} Read it to me again</button>
-    <p class="tip">${cur.followup ? 'Take as long as you like. Every detail helps.' : 'Give real examples, the exact words you say to children, and the mistakes they make.'}</p>
+    <p class="tip">${cur.special ? 'Just read the words on the screen. It takes less than a minute.' : cur.followup ? 'Take as long as you like. Every detail helps.' : 'Give real examples, the exact words you say to children, and the mistakes they make.'}</p>
     <button class="big rec" id="rec">${icon('mic')} Record my answer</button>
     <button class="link" id="skip">${cur.followup ? 'Skip this one' : 'Skip this one for now'}</button>
     <div id="msg"></div>
@@ -595,7 +606,8 @@ async function finishRecording(note) {
 function renderSaved(note) {
   view = 'saved';
   const n = doneToday(), g = goal(), upNext = queue(), more = upNext.length;
-  const nextIsMore = !!(upNext[0] && upNext[0].followup);
+  const justDone = lastSaved && lastSaved.q, mainId = justDone ? (justDone.parent || justDone.id) : '';
+  const nextIsMore = !!(upNext[0] && upNext[0].followup && upNext[0].parent === mainId);
   const reached = n === g && !nextIsMore;
   header(reached ? 'All done for today!' : 'Saved!', reached ? 'Thank you, Lori.' : 'That answer is saved.');
   app.innerHTML = `${progressHTML()}
@@ -694,10 +706,10 @@ function renderAdmin() {
   if (!S) { app.innerHTML = '<p>Could not load data yet.</p><button class="small" id="r">Refresh</button>'; $('#r').onclick = () => refresh().then(renderAdmin); return; }
   const log = allLog(), qs = QUESTIONS, byId = ALL_ITEMS;
   const recs = log.filter(e => e.status === 'recorded');
-  const answered = new Set(recs.filter(e => !isFollow(e.qid)).map(e => e.qid));
+  const answered = new Set(recs.filter(e => isMain(e.qid)).map(e => e.qid));
   const followAnswered = new Set(recs.filter(e => isFollow(e.qid)).map(e => e.qid)).size;
   const active = qs;
-  const days = new Map(); recs.filter(e => !isFollow(e.qid)).forEach(e => days.set(e.day, (days.get(e.day) || 0) + 1));
+  const days = new Map(); recs.filter(e => isMain(e.qid)).forEach(e => days.set(e.day, (days.get(e.day) || 0) + 1));
   const skippedNow = [...new Set(log.filter(e => e.status === 'skipped' && !isFollow(e.qid)).map(e => e.qid))].filter(id => !answered.has(id));
   const secs = recs.reduce((a, e) => a + (+e.seconds || 0), 0);
   // last 8 weeks calendar, Monday first

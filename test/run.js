@@ -15,7 +15,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.click('#start');
   await p.waitForSelector('#rec'); await shot(p, '02-question');
   const q1 = await p.textContent('#qtext');
-  // skip the first question
+  // skip the first item (the voice permission request, v001)
   await p.click('#skip'); await p.waitForSelector('#rec');
   const q2 = await p.textContent('#qtext');
   console.log('skip moved on:', q1 !== q2);
