@@ -62,7 +62,7 @@ const assert = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 
   // admin
   await p.goto(B + '?a#s=TESTID&admin&api=' + API); await p.waitForSelector('.stats'); await sleep(500);
   const stats = await p.textContent('.stats');
-  assert(/5of 100 questions answered/.test(stats.replace(/\s+/g, '')) || /5\s*of 100 questions answered/.test(stats), 'admin: 5 of 100 main questions');
+  assert(/5of 118 questions answered/.test(stats.replace(/\s+/g, '')) || /5\s*of 118 questions answered/.test(stats), 'admin: 5 of 118 main questions');
   assert(/2\s*follow-ups answered/.test(stats), 'admin: 2 follow-ups answered');
   assert(/Yes\s*voice permission recorded/.test(stats), 'admin: voice permission recorded');
   assert((await p.textContent('#app')).includes('follow-up 1 of 4'), 'admin labels follow-up recordings');

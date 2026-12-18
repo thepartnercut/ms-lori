@@ -38,6 +38,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     // skip the follow-up questions here (test/followups.js covers them)
     if (i < 4) { await p.click((await p.$('#moveon')) ? '#moveon' : '#next'); await p.waitForSelector('#rec'); }
     else if (await p.$('#moveon')) { await p.click('#moveon'); await p.waitForSelector('#start'); }
+    else { // 5th answer has no follow-ups (q116): the saved screen itself says all done; open home again
+      console.log('all-done screen:', (await p.textContent('.card')).trim().replace(/\s+/g, ' '));
+      await sleep(1500); await p.goto(B + '?d#s=TESTID&api=' + API); await p.waitForSelector('#start'); }
   }
   await shot(p, '05-done-for-today');
   console.log('done text:', (await p.textContent('.card')).trim().replace(/\s+/g, ' '), '| button:', (await p.textContent('#start')).trim());

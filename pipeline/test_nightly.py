@@ -44,7 +44,7 @@ try:
     sid = 'AKfycbx' + 'A' * 50
     for v in ['https://thepartnercut.github.io/ms-lori/#s=%s&admin' % sid, sid, 'https://script.google.com/macros/s/%s/exec' % sid]:
         assert nightly.exec_url_from(v) == 'https://script.google.com/macros/s/%s/exec' % sid
-    qs = nightly.load_questions(); assert len([k for k in qs if k.startswith('q') and '-f' not in k]) == 100 and 'consent01' in qs and qs['q002-f1']['topic'] == 'First letters' and len([k for k in qs if '-f' in k]) == 100
+    qs = nightly.load_questions(); assert len([k for k in qs if k.startswith('q') and '-f' not in k]) == 118 and 'consent01' in qs and qs['q002-f1']['topic'] == 'First letters' and len([k for k in qs if '-f' in k]) == 204 and qs['q101-f1']['parent'] == 'q101'
     # real decoding path: faster-whisper's decoder reads the iPhone-style m4a
     from faster_whisper.audio import decode_audio
     a = decode_audio(str(m4a)); assert 30000 < len(a) < 34000, len(a)
