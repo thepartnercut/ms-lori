@@ -358,7 +358,8 @@ async function showStatus() {
 let voice = null;
 function pickVoice() {
   const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
-  voice = vs.find(v => /Samantha/.test(v.name)) || vs.find(v => v.lang === 'en-US' && v.localService) || vs.find(v => /^en/.test(v.lang)) || null;
+  const en = vs.filter(v => /^en[-_]US/i.test(v.lang));
+  voice = en.find(v => /Premium/i.test(v.name)) || en.find(v => /Enhanced/i.test(v.name)) || en.find(v => /^Google US English/.test(v.name)) || vs.find(v => /Samantha/.test(v.name)) || vs.find(v => v.lang === 'en-US' && v.localService) || vs.find(v => /^en/.test(v.lang)) || null;
 }
 if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(text) {
@@ -371,7 +372,20 @@ function speak(text) {
     speechSynthesis.speak(u);
   } catch {}
 }
-function hush() { try { window.speechSynthesis && speechSynthesis.cancel(); } catch {} }
+// Recorded natural-voice clips (audio/<id>.mp3) when present; otherwise the phone's own voice.
+const clip = new Audio(); clip.preload = 'auto';
+function say(id, text) {
+  hush();
+  let fellBack = false;
+  const fallback = () => { if (!fellBack) { fellBack = true; speak(text); } };
+  clip.onerror = fallback;
+  clip.src = 'audio/' + id + '.mp3';
+  const p = clip.play(); if (p && p.catch) p.catch(fallback);
+}
+function hush() {
+  try { window.speechSynthesis && speechSynthesis.cancel(); } catch {}
+  try { clip.onerror = null; clip.pause(); } catch {}
+}
 
 // ---------- recording ----------
 let rec = null, stream = null, chunks = [], recStart = 0, tick = null, wake = null, recMime = '';
@@ -480,11 +494,11 @@ function renderQuestion(readAloud) {
     <button class="link" id="skip">Skip this one for now</button>
     <div id="msg"></div>
     <div id="status" class="status"></div>`;
-  $('#say').onclick = () => speak(cur.text);
+  $('#say').onclick = () => say(cur.id, cur.text);
   $('#skip').onclick = skip;
   $('#rec').onclick = beginRecording;
   showStatus();
-  if (readAloud) speak(cur.text);
+  if (readAloud) say(cur.id, cur.text);
 }
 
 async function beginRecording() {
@@ -557,7 +571,7 @@ function renderSaved(note) {
     if (!p.src) p.src = URL.createObjectURL(lastSaved.blob);
     p.classList.remove('hidden'); p.controls = true; p.play().catch(() => {});
   };
-  if (reached) speak(`That's all ${g} for today. See you tomorrow!`);
+  if (reached) say('done', `That's all ${g} for today. See you tomorrow!`);
   showStatus();
 }
 
