@@ -598,8 +598,8 @@ function renderSetup() {
   app.innerHTML = `<div class="card"><p style="margin-top:0">Paste the <b>Web app URL</b> you got when you deployed the Google Apps Script. It ends in <code>/exec</code>.</p>
     <input type="url" id="u" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
     <button class="big go" id="check">Check it</button><div id="out"></div></div>
-    <p class="center"><a href="#demo" id="demo">Or try the app first, without Drive</a></p>`;
-  $('#demo').onclick = () => setTimeout(() => location.reload(), 0);
+    <button class="big ghost" id="demo">Try the app first (preview, no Drive)</button>`;
+  $('#demo').onclick = () => { location.hash = 'demo'; };
   $('#check').onclick = async () => {
     const m = $('#u').value.trim().match(/\/macros\/s\/([A-Za-z0-9_-]+)\/exec/);
     const out = $('#out');
@@ -685,6 +685,7 @@ function renderAdmin() {
 }
 
 // ---------- start ----------
+addEventListener('hashchange', () => location.reload());
 (async () => {
   if (isDemo) { renderHome(); $('#sub').textContent = 'Preview: nothing is saved.'; return; }
   if (!API) return renderSetup();
