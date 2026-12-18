@@ -1,6 +1,6 @@
 # Ms Lori's Daily Questions: going live
 
-This takes about 10 minutes. Do parts 1 to 3 once, on a computer. Part 4 is on Mom's iPhone. Part 5 turns on automatic text transcripts (about 5 minutes, on a computer).
+This takes about 10 minutes. Do parts 1 to 3 once, on a computer. Part 4 is on Mom's iPhone.
 
 You'll need the **Code.gs** file from the Claude thread for part 2.
 
@@ -18,7 +18,7 @@ From then on, Claude pushes any fixes straight to GitHub, so you never re-upload
 ## 2. Connect your Google Drive (about 5 minutes)
 
 1. Go to **script.google.com**, signed in to the Google account where the recordings should go, and click **New project**.
-2. Delete the sample code (the `function myFunction() {}` lines) so the page is empty. Open **https://raw.githubusercontent.com/thepartnercut/ms-lori/main/Code.gs**, press **Cmd+A** then **Cmd+C** (Ctrl on Windows), paste it into the empty page, and click the save icon. Name the project "Ms Lori" when it asks. Check that `myFunction` is gone: the menu next to **Run** should list **setup**.
+2. Delete the sample code. Open **Code.gs** in a text editor, copy all of it, paste it in, and click the save icon. Name the project "Ms Lori" when it asks.
 3. In the menu next to **Run** at the top, pick **setup**, then click **Run**.
 4. Google will ask for permission. Click **Review permissions** and choose your account. Then click **Advanced**, **Go to Ms Lori (unsafe)**, and **Allow**. You see "unsafe" only because this is your own private script and Google hasn't reviewed it. It only touches the folder it creates.
 5. When the log at the bottom says **All set**, the Drive folder **Ms Lori Recordings** has been created. Her answers go into its **Recordings** folder. There's also a small **App log** file the app uses to remember where she left off. You never need to open it.
@@ -51,39 +51,6 @@ The 100 questions are built into the app, so there's nothing to manage. At 5 a d
 
 If she can't hear the question being read aloud, turn up the volume and make sure the phone isn't on silent.
 
-## 5. Turn on text transcripts (about 5 minutes, on a computer)
-
-After this, every answer Mom records gets a text file with the same name right beside it in **Ms Lori Recordings / Recordings**, usually within 5 minutes. For example, `2026-12-17_q014_sight-words_t1.m4a` gets `2026-12-17_q014_sight-words_t1.txt`. Her earlier answers are done too. It uses Google's Gemini AI on its free plan, so it costs nothing, and there's nothing to install.
-
-**A. Get a free Gemini key (2 minutes)**
-
-1. Open **https://aistudio.google.com/apikey**. Sign in with the same Google account as the recordings.
-2. If it's your first time, tick the box to accept the terms and click **Continue** (or **I accept**). Close any welcome tour.
-3. Click **Create API key**. If it asks you to pick a project, choose the one it suggests (or **Create project**), then click **Create key**.
-4. Click the copy icon next to the new key. It's a long string of letters and numbers. Don't share it or post it anywhere.
-
-**B. Put the new code in your script (3 minutes)**
-
-1. Open **script.google.com** and click your **Ms Lori** project.
-2. In a new tab, open **https://raw.githubusercontent.com/thepartnercut/ms-lori/main/Code.gs**. Press **Cmd+A**, then **Cmd+C** (Ctrl on Windows).
-3. Go back to the script tab. Click anywhere in the code, press **Cmd+A**, then **Delete**, so the page is completely empty. Then press **Cmd+V** to paste.
-4. Near the top, find this line:
-   `const GEMINI_API_KEY = '';`
-   Click between the two quote marks and paste your key there (**Cmd+V**). It should look like `const GEMINI_API_KEY = 'AIza...your key...';` with the quote marks still on both sides.
-5. Click the save icon (or **Cmd+S**).
-6. In the menu next to **Run** at the top, pick **setup**, then click **Run**.
-7. Google asks for permission again, because the script now also talks to Gemini and runs on a timer. Click **Review permissions**, choose your account, click **Advanced**, **Go to Ms Lori (unsafe)**, then **Allow** (tick **Select all** first if you see checkboxes).
-8. Read the log at the bottom. It should say **Transcription works** and show the first words of one of her answers. If there are no recordings yet, it says **Transcripts are ON**. If it says anything else, copy the message to Claude.
-
-You don't need to deploy again: Mom's link and your admin link keep working as they are.
-
-**Good to know**
-
-- The free plan allows plenty for 5 answers a day. On the free plan, Google may use what's sent to improve its products. If you'd rather it didn't, turn on billing for the key in AI Studio. That would cost roughly $1 a month or less at her pace.
-- You can see what happened to each answer in the **App log** sheet, in the **Transcript** column: a link to the text file, or a note if something went wrong. If Gemini is busy, it simply tries again 5 minutes later.
-- To transcribe right away instead of waiting for the timer, pick **transcribeNow** next to **Run** and click **Run**.
-- If you ever paste a newer Code.gs from Claude, you can leave the key line empty. The key is remembered.
-
 ## How it works for Mom
 
 - She taps the icon, then **Start**. The question appears in big text and is read aloud. **Read it to me again** repeats it.
@@ -98,13 +65,12 @@ You don't need to deploy again: Mom's link and your admin link keep working as t
 
 ## Where the files end up
 
-Each answer is its own file in **Ms Lori Recordings / Recordings**, named like `2026-12-17_q014_sight-words_t1.m4a`: the day, the question number, the topic, and the take. If she redoes an answer, both tries are kept, and the higher take number is the newer one. A `.json` file with the same name holds the full question text. Once part 5 is done, a `.txt` file with the same name holds the question and a word-for-word transcript of her answer (minus the "um"s).
+Each answer is its own file in **Ms Lori Recordings / Recordings**, named like `2026-12-17_q014_sight-words_t1.m4a`: the day, the question number, the topic, and the take. If she redoes an answer, both tries are kept, and the higher take number is the newer one. A `.json` file with the same name holds the full question text.
 
 ## If something goes wrong
 
 - **The setup screen says it couldn't connect:** in Apps Script, go to Deploy, then **Manage deployments**, and check that "Who has access" is **Anyone**.
 - **Mom sees "The microphone needs a yes":** follow the steps on that screen. It's the same as part 4, step 3.
 - **The app asks for setup on Mom's phone:** open her link again from the text or email.
-- **A transcript is missing after 15 minutes:** open the **App log** sheet and look at the **Transcript notes** column for that answer, or run **transcribeNow** and read the log. Send Claude the message.
 - **Claude updates Code.gs:** paste in the new code and save. Then go to Deploy, **Manage deployments**, click the pencil icon, set Version to **New version**, and click **Deploy**. The links stay the same.
 - **Claude updates the app:** nothing to do. The fix goes live on its own about a minute later.
