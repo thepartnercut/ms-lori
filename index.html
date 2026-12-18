@@ -105,6 +105,7 @@ const store = {
 // ---------- config from the link ----------
 const hash = new URLSearchParams(location.hash.slice(1));
 const isAdmin = hash.has('admin');
+const isDemo = hash.has('demo');
 if (hash.get('s')) store.set('s', hash.get('s'));
 const sid = store.get('s', '');
 // (#api=... is only honoured on a local test server)
@@ -232,7 +233,8 @@ async function apiPost(body) {
 // ---------- state ----------
 let S = store.get('state', null);          // last state from the server
 let local = store.get('local', []);        // actions taken on this phone (may not be on the server yet)
-function saveLocal() { store.set('local', local.slice(-500)); }
+function saveLocal() { if (!isDemo) store.set('local', local.slice(-500)); }
+if (isDemo) { S = { ok: true, log: [] }; local = []; }
 
 async function refresh() {
   if (!API) return false;
@@ -346,6 +348,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) pump
 async function showStatus() {
   const el = $('#status'); if (!el) return;
   const n = (await qAll()).filter(x => x.action === 'upload').length;
+  if (isDemo) { el.textContent = 'Preview: answers stay on this screen and are not sent anywhere.'; return; }
   if (!n) el.textContent = allLog().some(e => e.status === 'recorded') ? 'All your answers are saved.' : '';
   else if (!navigator.onLine || lastErr) el.textContent = `${n} answer${n > 1 ? 's' : ''} kept safe on this phone. They will send on their own as soon as they can.`;
   else el.textContent = `Sending ${n} answer${n > 1 ? 's' : ''}…`;
@@ -522,7 +525,7 @@ async function finishRecording(note) {
   const entry = { cid, qid: cur.id, day: today(), status: 'recorded', take, at: new Date().toISOString() };
   local.push(entry); saveLocal();
   lastSaved = { q: cur, blob };
-  await qAdd({ cid, action: 'upload', created: Date.now(), qid: cur.id, day: entry.day, take,
+  if (!isDemo) await qAdd({ cid, action: 'upload', created: Date.now(), qid: cur.id, day: entry.day, take,
     seconds: Math.round(seconds), mime: blob.type || 'audio/mp4', ext: extFor(blob.type), blob,
     question: cur.text, topic: cur.topic, grades: cur.grades, recordedAt: entry.at });
   pump();
@@ -561,7 +564,7 @@ function renderSaved(note) {
 function skip() {
   const cid = uid();
   local.push({ cid, qid: cur.id, day: today(), status: 'skipped', at: new Date().toISOString() }); saveLocal();
-  qAdd({ cid, action: 'skip', created: Date.now(), qid: cur.id, day: today(), question: cur.text, topic: cur.topic }).then(pump);
+  if (!isDemo) qAdd({ cid, action: 'skip', created: Date.now(), qid: cur.id, day: today(), question: cur.text, topic: cur.topic }).then(pump);
   nextQuestion(true);
 }
 
@@ -594,7 +597,9 @@ function renderSetup() {
   header('Set up Ms Lori\'s questions', 'For the person setting this up.');
   app.innerHTML = `<div class="card"><p style="margin-top:0">Paste the <b>Web app URL</b> you got when you deployed the Google Apps Script. It ends in <code>/exec</code>.</p>
     <input type="url" id="u" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
-    <button class="big go" id="check">Check it</button><div id="out"></div></div>`;
+    <button class="big go" id="check">Check it</button><div id="out"></div></div>
+    <p class="center"><a href="#demo" id="demo">Or try the app first, without Drive</a></p>`;
+  $('#demo').onclick = () => setTimeout(() => location.reload(), 0);
   $('#check').onclick = async () => {
     const m = $('#u').value.trim().match(/\/macros\/s\/([A-Za-z0-9_-]+)\/exec/);
     const out = $('#out');
@@ -681,6 +686,7 @@ function renderAdmin() {
 
 // ---------- start ----------
 (async () => {
+  if (isDemo) { renderHome(); $('#sub').textContent = 'Preview: nothing is saved.'; return; }
   if (!API) return renderSetup();
   if (isAdmin) { if (S) renderAdmin(); await refresh(); renderAdmin(); pump(); return; }
   if (S) renderHome();
