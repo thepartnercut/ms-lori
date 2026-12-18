@@ -18,7 +18,7 @@ From then on, Claude pushes any fixes straight to GitHub, so you never re-upload
 ## 2. Connect your Google Drive (about 5 minutes)
 
 1. Go to **script.google.com**, signed in to the Google account where the recordings should go, and click **New project**.
-2. Delete the sample code. Open **Code.gs** in a text editor, copy all of it, paste it in, and click the save icon. Name the project "Ms Lori" when it asks.
+2. Delete the sample code (the `function myFunction() {}` lines) so the page is empty. Open **https://raw.githubusercontent.com/thepartnercut/ms-lori/main/Code.gs**, press **Cmd+A** then **Cmd+C** (Ctrl on Windows), paste it into the empty page, and click the save icon. Name the project "Ms Lori" when it asks. Check that `myFunction` is gone: the menu next to **Run** should list **setup**.
 3. In the menu next to **Run** at the top, pick **setup**, then click **Run**.
 4. Google will ask for permission. Click **Review permissions** and choose your account. Then click **Advanced**, **Go to Ms Lori (unsafe)**, and **Allow**. You see "unsafe" only because this is your own private script and Google hasn't reviewed it. It only touches the folder it creates.
 5. When the log at the bottom says **All set**, the Drive folder **Ms Lori Recordings** has been created. Her answers go into its **Recordings** folder. There's also a small **App log** file the app uses to remember where she left off. You never need to open it.
@@ -66,6 +66,8 @@ If she can't hear the question being read aloud, turn up the volume and make sur
 ## Where the files end up
 
 Each answer is its own file in **Ms Lori Recordings / Recordings**, named like `2026-12-17_q014_sight-words_t1.m4a`: the day, the question number, the topic, and the take. If she redoes an answer, both tries are kept, and the higher take number is the newer one. A `.json` file with the same name holds the full question text.
+
+Every night, Claude collects any new answers, transcribes them with Whisper (free, and it runs on Claude's own computer), and files the text in the project's library, sorted by topic. Nothing to set up for that.
 
 ## If something goes wrong
 
