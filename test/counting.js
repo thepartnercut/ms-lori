@@ -1,7 +1,7 @@
 // The counting-set questions (q003-f5 to f10) and the extra recording time after Done.
 // Run: node test/mockgas.js . 8793 & node test/counting.js
 const { chromium } = require('playwright');
-const B = 'http://localhost:8793/', API = encodeURIComponent(B + 'exec');
+const B = `http://localhost:${process.env.PORT || 8793}/`, API = encodeURIComponent(B + 'exec');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const assert = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
 (async () => {
@@ -21,7 +21,7 @@ const assert = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 
   for (let i = 0; i < 6; i++) {
     const lab = await p.textContent('.count'), t = (await p.textContent('#qtext')).trim();
     assert(t.startsWith(starts[i]) && lab.includes(`(${i + 5} of 10)`), `${i + 1}: ${lab.trim()} ${t.slice(0, 45)}`);
-    await sleep(500); assert(clips.includes(`q003-f${i + 5}.mp3:200`), `voice clip q003-f${i + 5} loads`);
+    await sleep(i ? 500 : 10000); assert(clips.includes(`q003-f${i + 5}.mp3:200`), `voice clip q003-f${i + 5} loads`);
     await p.click('#rec'); await p.waitForSelector('#stop'); await sleep(2100);
     const tapped = Date.now(); await p.click('#stop'); 
     if (i === 0) { await sleep(300); assert((await p.textContent('#stop')).includes('Saving'), 'button says Saving'); await p.screenshot({ path: '/tmp/saving.png' }); }

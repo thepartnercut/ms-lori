@@ -1,6 +1,6 @@
 // Walkthrough of the follow-up questions with the mock backend. Run: node test/mockgas.js . 8793 & node test/followups.js
 const { chromium } = require('playwright');
-const B = 'http://localhost:8793/', API = encodeURIComponent(B + 'exec');
+const B = `http://localhost:${process.env.PORT || 8793}/`, API = encodeURIComponent(B + 'exec');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const pad = n => String(n).padStart(2, '0'); const d = new Date(); const TODAY = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const assert = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
@@ -31,7 +31,7 @@ const assert = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 
   await p.click('#next'); await p.waitForSelector('#rec');
   assert((await p.textContent('.count')).includes('More about “First letters” (1 of 4)'), 'first item is a follow-up');
   assert((await p.textContent('#qtext')).startsWith('Tell me about your mystery bag'), 'it is q002 follow-up 1');
-  await sleep(600); assert(clips.some(c => c === 'q002-f1.mp3:200'), 'her voice clip for the follow-up loads');
+  await sleep(10000); assert(clips.some(c => c === 'tip.mp3:200') && clips.some(c => c === 'q002-f1.mp3:200'), 'her voice clip for the follow-up loads');
   await p.screenshot({ path: '/tmp/shots/f1-followup.png' });
   // answer it
   await p.click('#rec'); await p.waitForSelector('#stop'); await sleep(2300); await p.click('#stop'); await p.waitForSelector('#redo');

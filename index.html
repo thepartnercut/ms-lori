@@ -31,7 +31,8 @@ main{max-width:720px;margin:0 auto;padding:20px 20px calc(env(safe-area-inset-bo
 .bar i{display:block;height:100%;background:var(--green);border-radius:7px;transition:width .4s}
 .count{font-size:20px;font-weight:700}
 .q{font-size:clamp(27px,6.6vw,40px);line-height:1.25;font-weight:700;margin:18px 0 10px}
-.tip{color:var(--soft);font-size:18px;margin:0 0 18px}
+.tip{color:var(--soft);font-size:18px;margin:14px 0 18px}
+.hint{background:var(--card);border-left:6px solid var(--band);border-radius:12px;padding:14px 16px;font-size:22px;line-height:1.35;margin:14px 0}
 .big{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:84px;border:0;border-radius:22px;font-size:26px;font-weight:700;margin:12px 0;padding:12px 18px;color:#fff}
 .big svg{width:34px;height:34px;flex:none}
 .rec{background:var(--red)}
@@ -80,7 +81,7 @@ audio{width:100%;max-width:420px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V5a4 4 0 1 0-8 0v6a4 4 0 0 0 4 4zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V21H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-3.08A7 7 0 0 0 19 11z"/></symbol>
-  <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></symbol>
+  <symbol id="square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></symbol>
   <symbol id="spk" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
   <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17.5 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path fill="currentColor" d="M13.2 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.5l-4.3-4.3a1 1 0 0 1 0-1.4z"/></symbol>
@@ -113,7 +114,7 @@ const testApi = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? hash.get(
 const API = testApi || (sid ? `https://script.google.com/macros/s/${encodeURIComponent(sid)}/exec` : '');
 const MAX_SECONDS = 30 * 60;
 
-// Asked in this order (market-ranked 2026-12-18, see ms-lori/research/tpt-market-study.md). Ids never change; q117 is unused.
+// Asked in this order (market-ranked 2026-12-18, see ms-lori/research/tpt-market-study.md). The 33 questions after q010 were split into one-ask-at-a-time questions 2026-12-28. Ids never change; q117 is unused.
 const QUESTIONS = [
   {"id": "q002", "grades": "PreK-K", "topic": "First letters", "text": "How do you teach a four-year-old their very first letters? Which letters do you start with and why, what do you say, what do the children do with their hands, and how long does each session last?"},
   {"id": "q003", "grades": "PreK-K", "topic": "Counting objects", "text": "How do you teach a young child to count objects correctly, touching each one only once? Describe your exact steps, the objects you use, the mistakes children make, and how you fix each mistake."},
@@ -125,39 +126,39 @@ const QUESTIONS = [
   {"id": "q118", "grades": "PreK-2", "topic": "Tutoring success stories", "text": "Tell me about two or three children you tutored who made big progress, without using their names. For each one, where did they start, what exactly did you do, and where did they end up?"},
   {"id": "q119", "grades": "K-2", "topic": "Reading a new word", "text": "How do you teach a child to read a word they don't know?"},
   {"id": "q010", "grades": "K-2", "topic": "New struggling reader", "text": "When a new child comes to you struggling with reading, what do you do in the first session to find out exactly where they are? List what you check, in order, and the materials or cards you use for each check."},
-  {"id": "q101", "grades": "K-1", "topic": "Ten minutes with a struggling reader", "text": "Imagine you have just ten minutes a day with a kindergartner who is behind in reading. Walk me through those ten minutes, minute by minute: what you say, what the child does, and what they practice on paper."},
-  {"id": "q102", "grades": "K-1", "topic": "Reading skills in order", "text": "For a child who is behind in reading, list every skill you teach, in order, from the very first one up to reading short sentences. For each skill, tell me how you know the child has mastered it."},
-  {"id": "q016", "grades": "K-1", "topic": "Short vowel words (CVC)", "text": "Give me a full lesson on reading three-letter words like cat, sit and mop. The word lists you use, the order of the vowels, the activities, and how you know the child is ready to move on."},
-  {"id": "q018", "grades": "K-1", "topic": "Breaking words into sounds", "text": "How do you teach a child to break a word into its sounds so they can spell it, like hat into h, a, t? Describe the steps, the tools you use such as boxes or counters, and example words."},
-  {"id": "q047", "grades": "K-2", "topic": "Dyslexia warning signs", "text": "What signs tell you a young child might have dyslexia or a reading difficulty, and what do you do differently to teach that child?"},
-  {"id": "q030", "grades": "K-2", "topic": "Letter sounds check", "text": "Describe how you check which letter sounds a child knows. What do you show them, how do you record it, and what do you teach next based on the results?"},
-  {"id": "q060", "grades": "K-1", "topic": "Reading assessment checklist", "text": "If you made a simple checklist to track a kindergartner's reading skills through the year, what would be on it, in order?"},
-  {"id": "q027", "grades": "K-1", "topic": "Phonics for the year", "text": "If you were planning a full year of phonics for kindergarten, what would you teach each month, in order? Explain why that order works."},
-  {"id": "q013", "grades": "K-2", "topic": "Sight words", "text": "How do you teach sight words? Name the first twenty words you teach, in order, and describe two games or activities you use to practice them."},
-  {"id": "q104", "grades": "PreK-1", "topic": "Listening skills in order", "text": "In what order do you teach the listening skills: hearing separate words in a sentence, clapping syllables, rhyming, first sounds, blending sounds, breaking words apart, and changing a sound? For each one, describe a quick game."},
-  {"id": "q011", "grades": "K-1", "topic": "Rhyming", "text": "How do you teach rhyming? Give me a full lesson: how you introduce it, the word pairs you use, a game the children play, and how you help a child who just cannot hear rhymes yet."},
-  {"id": "q105", "grades": "PreK-1", "topic": "Five-minute listening warm-up", "text": "Describe a five-minute listening warm-up you could do every day with no paper at all. What do you say, what do the children answer, and how does it change across the year?"},
-  {"id": "q109", "grades": "PreK-K", "topic": "A full theme week", "text": "Pick your favorite theme for preschool. Plan the whole week for me, Monday to Friday: circle time, the story, songs, art, letters, math and a game for each day."},
-  {"id": "q110", "grades": "PreK-K", "topic": "Songs and chants you made up", "text": "Over the years, which songs, chants or finger plays did you make up yourself? Please sing or say as many as you can, and tell me when you use each one."},
-  {"id": "q029", "grades": "PreK-K", "topic": "Transitions", "text": "What songs, chants or tricks do you use to move young children from one activity to the next without chaos? Give me the actual words."},
-  {"id": "q024", "grades": "PreK-1", "topic": "Fine motor skills", "text": "List the fine motor activities you use to get small hands ready for writing. For each one, describe the materials and exactly what the child does."},
-  {"id": "q049", "grades": "PreK-K", "topic": "Five senses", "text": "Describe a complete lesson or week on the five senses. The activities for each sense, what the children make, and how you wrap it up."},
-  {"id": "q063", "grades": "PreK-K", "topic": "Community helpers", "text": "Describe a complete lesson or unit on community helpers. The helpers you cover, the activities, any dress-up or role play, and how you wrap it up."},
-  {"id": "q043", "grades": "K-2", "topic": "Weather and seasons", "text": "Describe a complete lesson or week on weather and the seasons for young children. Activities, songs, books and a simple way to check what they learned."},
-  {"id": "q089", "grades": "K-2", "topic": "Animals", "text": "Describe a complete lesson or unit on animals, such as habitats, baby animals or farm animals. Activities, books, crafts and vocabulary."},
-  {"id": "q081", "grades": "PreK-2", "topic": "Spring lessons", "text": "Describe your favorite spring lessons and activities, step by step, with materials and what children learn."},
-  {"id": "q106", "grades": "PreK-1", "topic": "First math check", "text": "When a young child struggles with math, what do you check first to find out where they really are? List each check in order, the materials, and what a right and a wrong answer look like."},
-  {"id": "q012", "grades": "K-1", "topic": "Adding within 10", "text": "Walk me through your first lesson on adding numbers up to ten. What objects do you use, what exactly do you say, what do the children do, and what does the practice page look like?"},
-  {"id": "q108", "grades": "K-1", "topic": "Ten minutes with a struggling math learner", "text": "Imagine you have ten minutes a day with a kindergartner who is behind in math. Walk me through those ten minutes, minute by minute: what you say, what the child does with their hands, and what they practice on paper."},
-  {"id": "q019", "grades": "K-1", "topic": "More and less", "text": "How do you teach comparing numbers, more, less and the same? Describe hands-on activities, the words you use, and a short check to see if a child understands."},
-  {"id": "q107", "grades": "PreK-1", "topic": "Seeing amounts without counting", "text": "How do you use ten frames, dot cards or dice patterns to help a child see an amount without counting one by one? Describe each activity step by step."},
-  {"id": "q022", "grades": "K-1", "topic": "Subtraction meaning", "text": "How do you first teach what subtraction means? Give the story problems you tell, the objects you use, and the mistakes children make and how you fix them."},
-  {"id": "q025", "grades": "K-2", "topic": "Making ten", "text": "How do you teach number bonds and making ten? Describe the materials, a game you play, and the practice problems you would put on a worksheet."},
-  {"id": "q040", "grades": "K-2", "topic": "Math facts games", "text": "Describe your favorite games for practicing addition and subtraction facts. For each game, explain the materials, the rules, and how you change it for different levels."},
-  {"id": "q114", "grades": "PreK-K", "topic": "One letter week, day by day", "text": "Plan one full week for the letter M, day by day. What happens each day with the mystery bag, songs, hands-on activities, writing the letter, and a check at the end of the week?"},
-  {"id": "q111", "grades": "PreK-K", "topic": "Mystery bag letters A to H", "text": "For your letter mystery bag, tell me which objects you put in the bag for each letter from A to H, and one rhyme or song you use for each letter."},
-  {"id": "q112", "grades": "PreK-K", "topic": "Mystery bag letters I to P", "text": "For your letter mystery bag, tell me which objects you put in the bag for each letter from I to P, and one rhyme or song you use for each letter."},
-  {"id": "q113", "grades": "PreK-K", "topic": "Mystery bag letters Q to Z", "text": "For your letter mystery bag, tell me which objects you put in the bag for each letter from Q to Z, and one rhyme or song you use for each letter."},
+  {"id": "q101", "grades": "K-1", "topic": "Ten minutes with a struggling reader", "text": "Pretend I'm in kindergarten and I'm behind in reading. We have ten minutes. Sit down with me and start the lesson, out loud, just like you really would."},
+  {"id": "q102", "grades": "K-1", "topic": "Reading skills in order", "text": "Think of a child who could not read at all. What was the very first skill you taught, and how did you know they had it?"},
+  {"id": "q016", "grades": "K-1", "topic": "Short vowel words (CVC)", "text": "Pretend I'm six, and today I read my very first three-letter word. Teach me that word, out loud, from the beginning."},
+  {"id": "q018", "grades": "K-1", "topic": "Breaking words into sounds", "text": "Pretend I'm six, and I want to spell the word hat. Help me hear each sound, and say exactly what you'd say to me."},
+  {"id": "q047", "grades": "K-2", "topic": "Dyslexia warning signs", "text": "Think of one child you worried might have dyslexia, without using their name. What did you see that made you worry?"},
+  {"id": "q030", "grades": "K-2", "topic": "Letter sounds check", "text": "Pretend I'm five, and you want to know which letter sounds I know. Check me, out loud, starting now."},
+  {"id": "q060", "grades": "K-1", "topic": "Reading assessment checklist", "text": "Think of the start of kindergarten. Name the first five reading skills you would check on every child."},
+  {"id": "q027", "grades": "K-1", "topic": "Phonics for the year", "text": "It's September, and you have a new kindergarten class. Which sounds do you teach in the first month? Name them in order."},
+  {"id": "q013", "grades": "K-2", "topic": "Sight words", "text": "Pretend I'm five, and today I'm learning the word the. Teach it to me, out loud."},
+  {"id": "q104", "grades": "PreK-1", "topic": "Listening skills in order", "text": "Pretend I'm four, and you want me to clap the parts of a word. Play that with me, out loud."},
+  {"id": "q011", "grades": "K-1", "topic": "Rhyming", "text": "Pretend I'm four, and I don't know what a rhyme is. Teach me, out loud."},
+  {"id": "q105", "grades": "PreK-1", "topic": "Five-minute listening warm-up", "text": "It's morning, and the children are sitting in front of you with no paper and no pencils. Do your five-minute listening warm-up with me, out loud."},
+  {"id": "q109", "grades": "PreK-K", "topic": "A full theme week", "text": "What was your favorite theme to teach in preschool? Take me through Monday, from the good morning song to going home."},
+  {"id": "q110", "grades": "PreK-K", "topic": "Songs and chants you made up", "text": "Sing or say one song or chant that you made up yourself. When do you use it?"},
+  {"id": "q029", "grades": "PreK-K", "topic": "Transitions", "text": "Pretend I'm four, I'm playing with blocks, and it's time to clean up. Say exactly what you'd say to me."},
+  {"id": "q024", "grades": "PreK-1", "topic": "Fine motor skills", "text": "Pretend I'm four, and my hands aren't strong enough for a pencil yet. What do you give me to do first? Tell me how to do it."},
+  {"id": "q049", "grades": "PreK-K", "topic": "Five senses", "text": "You're teaching the five senses, and today is smelling day. What do you put out, and what do you ask the children?"},
+  {"id": "q063", "grades": "PreK-K", "topic": "Community helpers", "text": "Which community helper do you teach first? Pretend I'm four, and tell me about that helper."},
+  {"id": "q043", "grades": "K-2", "topic": "Weather and seasons", "text": "Pretend I'm five, and it's time to check the weather. Do the weather with me, out loud."},
+  {"id": "q089", "grades": "K-2", "topic": "Animals", "text": "Which animals do you teach first: farm, zoo, pets or ocean? Tell me what the children do on the first day."},
+  {"id": "q081", "grades": "PreK-2", "topic": "Spring lessons", "text": "Think of your favorite spring activity. Tell me how to do it, from getting the materials out to cleaning up."},
+  {"id": "q106", "grades": "PreK-1", "topic": "First math check", "text": "Pretend I'm five, and math is hard for me. Find out what I know. Ask me your first question, out loud."},
+  {"id": "q012", "grades": "K-1", "topic": "Adding within 10", "text": "Pretend I'm five, and I've never added before. Teach me two plus three, out loud, with real things."},
+  {"id": "q108", "grades": "K-1", "topic": "Ten minutes with a struggling math learner", "text": "Pretend I'm in kindergarten and I'm behind in math. We have ten minutes. Start the lesson, out loud, just like you really would."},
+  {"id": "q019", "grades": "K-1", "topic": "More and less", "text": "Pretend I'm five. There are two piles of blocks in front of me. Teach me which one has more, out loud."},
+  {"id": "q107", "grades": "PreK-1", "topic": "Seeing amounts without counting", "text": "Pretend I'm five. You hold up a card with dots on it, just for a second. What do you ask me, and what happens next?"},
+  {"id": "q022", "grades": "K-1", "topic": "Subtraction meaning", "text": "Pretend I'm five, and I've never done take away. Teach me five take away two, out loud, with real things."},
+  {"id": "q025", "grades": "K-2", "topic": "Making ten", "text": "Pretend I'm six. Teach me the numbers that go together to make ten, out loud, with real things."},
+  {"id": "q040", "grades": "K-2", "topic": "Math facts games", "text": "What is your favorite game for practicing adding? Pretend I'm six, and teach me how to play."},
+  {"id": "q114", "grades": "PreK-K", "topic": "One letter week, day by day", "text": "It's Monday, and this is M week. Pretend I'm four, and start the letter M with me, out loud."},
+  {"id": "q111", "grades": "PreK-K", "topic": "Mystery bag letters A to H", "text": "You're filling the mystery bag for the letter A, then B, then C. Name three real things you put in for each letter."},
+  {"id": "q112", "grades": "PreK-K", "topic": "Mystery bag letters I to P", "text": "You're filling the mystery bag for the letter I, then J, then K. Name three real things you put in for each letter."},
+  {"id": "q113", "grades": "PreK-K", "topic": "Mystery bag letters Q to Z", "text": "You're filling the mystery bag for the letter Q, then R, then S. Name three real things you put in for each letter."},
   {"id": "q050", "grades": "K-2", "topic": "Multi-sensory letters", "text": "Which hands-on, multi-sensory methods do you use for letters and words, like sand, play dough or tracing in the air? Describe each one exactly."},
   {"id": "q074", "grades": "K-2", "topic": "Flashcards", "text": "Which sets of flashcards do you use and make? For each set, tell me exactly what goes on the cards and how you use them with a child."},
   {"id": "q103", "grades": "K-1", "topic": "Stories for beginning readers", "text": "Make up a short story for a beginning reader, using only three-letter words like cat, sit and mop, plus a few sight words. Tell it to me slowly. Then make up a second one."},
@@ -248,48 +249,91 @@ const FOLLOWUPS = {
   "q008": ["Why do children mix up b and d? Explain it the way you would to a parent.", "Tell me each trick you use, like the bed trick, and exactly what you say.", "What activity or practice page do you use to fix it? Describe it item by item.", "How long does it usually take, and how do you know the problem is fixed?"],
   "q009": ["What is the first step, before the child writes their name at all?", "Walk me through each stage, from tracing to writing it alone. What do you say at each stage?", "Which materials do you use, like name cards, play dough or sand?", "What are the most common mistakes, like all capital letters, and how do you correct each one?"],
   "q010": ["What is the very first thing you check, and exactly how do you do it?", "List the checks in order after that, and what you use for each one.", "How do you write down what you find?", "Based on the results, how do you decide what to teach in the second session?"],
-  "q011": ["How do you first introduce rhyming? Tell me exactly what you say.", "Give me the first word pairs you use, and any rhyming songs or books.", "Describe a rhyming game step by step, with the rules.", "What do you do for a child who just cannot hear rhymes yet?"],
-  "q012": ["What is the first thing you say in this lesson, word for word?", "Which objects do you use, and what do the children do with them?", "Describe the practice page: what is on it, problem by problem.", "What mistakes do children make with adding, and how do you fix them?"],
-  "q013": ["Please list the first twenty sight words you teach, in order.", "How do you introduce one new sight word? Walk me through it step by step.", "Describe your first sight word game, with the rules and materials.", "Describe a second game or activity, and how you check which words a child knows."],
+  "q011": ["Say ten pairs of rhyming words you use with children.", "Play a rhyming game with me. Tell me the rules, and take the first turn.", "You ask me what rhymes with cat, and I say dog. What do you say to me?", "Which books or nursery rhymes do you use for rhyming? Name them, and say one for me."],
+  "q012": ["What do my hands do while we add? Tell me each move.", "I say two plus three is four. What do you say to me?", "Tell me three little stories you use for adding, like a story about apples.", "Now put it on paper. Tell me the first five problems on the page, and what pictures are there."],
+  "q013": ["Say the first ten sight words you teach, in order.", "Now say the next ten.", "What is your favorite sight word game? Tell me how to play it, one step at a time.", "I knew the word yesterday, and today I forgot it. What do you say and do?"],
   "q014": ["Which shapes do you teach, and in what order?", "What do you say about each shape to help children remember it?", "Describe the hands-on activities step by step, with the materials.", "How do you check that each child knows the shapes?"],
   "q015": ["What do you always do in the first five or ten minutes, and why?", "What happens in the middle of the hour? Give the parts in order with times.", "How do you end the session, and what do you tell the parent?", "What do you bring with you to every session?"],
-  "q016": ["Which vowel do you teach first, and what order do the others follow?", "Give me your first word list for short a.", "Describe the activities you use with these words, step by step.", "How do you know a child is ready to move on to the next vowel?"],
+  "q016": ["Now say ten short a words you would have me practice, one after another.", "Which vowel do you teach after short a? Say five practice words for it.", "Name your best activity for practicing these words, and tell me exactly how to do it.", "I read the word sit as sat. What do you say to me?"],
   "q017": ["What is the very first pattern activity you do, and what do you say?", "Describe the activities from easiest to hardest.", "What exact questions do you ask while the child works on a pattern?", "What mistakes do children make with patterns, and how do you help?"],
-  "q018": ["What is the first step to teach a child to break a word into sounds?", "Do you use boxes, counters or fingers? Describe exactly how they work.", "Give me the first example words you use, in order.", "What do you do when a child leaves out a sound, like the middle vowel?"],
-  "q019": ["Which words do you teach first: more, less, same, or bigger and smaller? What do you say?", "Describe two hands-on activities for comparing, step by step.", "What is your short check to see if a child understands?", "What confuses children here, and how do you clear it up?"],
+  "q018": ["What do my hands do while I listen for the sounds? Show me with the word map.", "I wrote the word map, but I left out the a. What do you say to me?", "Give me ten words you would use to practice this, starting with the easiest.", "How do you make this harder when I'm ready?"],
+  "q019": ["The two piles are the same. How do you teach me that word?", "I pick the pile that is spread out wider, even though it has fewer blocks. What do you say to me?", "Tell me about one game for more and less. How do you play it?", "How do you teach me the word less, or fewer? Say it to me."],
   "q020": ["Which book or pictures do you use for feelings, and what do you say about them?", "What do the children make or do in this lesson? Step by step.", "What words do you teach children to use when they are upset?", "What do you do in the moment when a child is having big feelings?"],
   "q021": ["Which picture book did you pick, and why that one?", "What exactly do you ask before you start reading?", "What do you ask during the reading, and where do you stop?", "What do you ask and do after reading?"],
-  "q022": ["Tell me the first subtraction story problems you use, word for word.", "Which objects do you use, and what does the child do with them?", "What mistakes do children make with subtraction, and how do you fix each one?", "How do you connect subtraction to adding?"],
+  "q022": ["Tell me three little take-away stories you use with children.", "I do five take away two, and I say seven. What do you say to me?", "What do my fingers or my hands do when I subtract?", "Now put it on paper. Tell me the first five problems on the page, and what pictures are there."],
   "q023": ["In what order do you teach the letters, and why?", "What words do you say while forming a letter? Give me a few letters as examples.", "How do you teach a good pencil grip, step by step?", "What do you do for a child with a poor grip?"],
-  "q024": ["Name your favorite fine motor activity and describe exactly what the child does.", "Describe three or four more activities, with the materials for each.", "How do you know a child's hands are ready for writing?", "Which household items do you use that parents could find at home?"],
-  "q025": ["How do you introduce making ten? What do you say and use?", "Describe the game you play, with the rules and materials.", "List practice problems you would put on a worksheet.", "What mistakes do children make with number bonds, and how do you fix them?"],
-  "q101": ["What is on the practice page the child uses in those ten minutes? Describe it item by item.", "How many days do you stay on one skill, and how do you know it is time to move on?", "When the child gets something wrong, what do you say, word for word, so they keep trying?", "What do you send home so the parent can practice the same thing?"],
-  "q102": ["Which skill do children get stuck on the most, and what do you do then?", "Give me five short, simple sentences you use when a child first reads sentences.", "How long does a typical struggling child take to go from the first skill to reading sentences?", "What do you check again later, to make sure the child has not forgotten?"],
+  "q024": ["Name five things on your fine motor table, and tell me what I do with each one.", "How do you teach me to use scissors? Say what you'd say to me.", "What do you have me draw or trace before I write letters? Name the lines and shapes in order.", "Which things from a kitchen or a junk drawer could a parent use for this?"],
+  "q025": ["Say all the pairs that make ten, the way you teach children to say them.", "What game do you play for making ten? Tell me the rules.", "I say six and three make ten. What do you say to me?", "Now put it on paper. Tell me what is on the practice page, one item at a time."],
+  "q101": ["What do you put on the table for those ten minutes? Name every single thing.", "I'm still that kindergartner, and I just read a word wrong. What do you say to me?", "Now give me something to do on paper. Tell me what is on the page, one item at a time.", "The ten minutes are up. What do you tell my mom to practice with me tonight?"],
+  "q102": ["What did you teach right after that? Name the next three skills, in order.", "Which skill do children get stuck on the longest? Tell me what you do when they are stuck.", "Say five short sentences you would give a child who is reading sentences for the first time.", "How do you know a child is ready for a real book? Name the first book you would hand them."],
   "q103": ["Now make up a story that uses mostly short o and short i words.", "What questions do you ask after the child reads a story like that?", "What do you do with a child who guesses from the picture instead of sounding out the word?", "How many times does the child reread a story, and what changes each time?"],
-  "q104": ["How do you check each of those skills quickly? Give me the exact words you say and the test words.", "Give me ten words for clapping syllables, from one clap up to three claps.", "Give me ten words you use for hearing the first sound.", "What do you do with a child who still cannot hear the first sound after many tries?"],
-  "q105": ["Give me the warm-up for one full week, day by day.", "Which hand motions or body movements do you use with listening games?", "How do you include a child who is shy or does not answer?", "How could a parent do this warm-up in the car or at bedtime?"],
-  "q106": ["How do you write down what you find?", "Based on the results, how do you decide where to start teaching?", "How do you check counting to twenty and recognizing the numbers to twenty?", "How do you check that a child understands that the last number counted tells how many?"],
-  "q107": ["Describe a game for this, with the rules.", "What practice page would you make for it? Describe it item by item.", "What mistakes do children make with this, and how do you fix each one?", "How do you know a child can see amounts to five, and then to ten?"],
-  "q108": ["What is on the practice page? Describe it item by item.", "Which skills do you teach first, second and third, and why that order?", "How do you know it is time to move on to the next skill?", "What do you send home so the parent can practice the same thing?"],
-  "q109": ["What songs or chants did you make up yourself for this theme? Please sing or say them.", "What do the children make or take home that week?", "Which books do you read that week, and what do you ask about them?", "How do you know what each child learned by Friday?"],
-  "q110": ["Did you make up a song for the days of the week, the months or the weather? Please sing it.", "Did you make up a clean-up, line-up or quiet-down chant? Please say it.", "Did you make up a counting song or rhyme? Please say it.", "Did you make up a song for letters or letter sounds? Please sing it."],
-  "q114": ["What do the children make or take home that week?", "How do you teach them to write the letter? What do you say while forming it?", "How do you check at the end of the week who knows the letter and its sound?", "What do you do for a child who still does not know the letter by Friday?"],
+  "q104": ["Say ten words you would have me clap. Start with easy ones and end with long ones.", "Now help me hear the first sound in a word. Pretend I'm four, and talk to me.", "Now help me take a word apart, sound by sound. Which word do you start with, and what do you say?", "Which of those listening skills comes first, second and third in your teaching, and why?"],
+  "q105": ["Now do Tuesday's warm-up. What is different?", "What do the children do with their hands or bodies during the warm-up?", "One child never answers. What do you say to that child?", "How could a parent do this in the car? Say it the way you'd tell a parent."],
+  "q106": ["What do you check after that? Name the next three things, in order.", "What do you put on the table for these checks? Name everything.", "I count ten blocks. Then you ask how many there are, and I start counting all over again. What does that tell you, and what do you do?", "What do you write down about me? Give me an example."],
+  "q107": ["Tell me about one dice game you play with children. What are the rules?", "How do you use a ten frame? Teach me with the number seven, out loud.", "I count every dot, one by one, every time. What do you do to help me see it faster?", "What else can you use at home for this, besides dot cards?"],
+  "q108": ["What do you put on the table for those ten minutes? Name every single thing.", "I get frustrated and say I'm bad at math. What do you say to me?", "Now give me something to do on paper. Tell me what is on the page, one item at a time.", "What do you tell my mom to practice with me at home this week?"],
+  "q109": ["What do the children make during that week? Tell me how to make it, one step at a time.", "Which books do you read that week? Name each one, and tell me one question you ask about it.", "What do you do for math that week? Tell me what the children count, sort or measure.", "What does the room look like that week? Tell me what is on the walls and in each center."],
+  "q110": ["Do you have your own clean-up song or line-up chant? Please sing it or say it.", "Do you have your own counting rhyme? Please say it, with the finger motions.", "Do you have your own song or saying for a letter or a sound? Please sing it or say it.", "Which song did the children ask for again and again? Sing a little of it, and tell me where you learned it."],
+  "q114": ["What is in the mystery bag for M? Name everything.", "Teach me to write the letter M. Say the words you'd say while my hand is moving.", "What do we make or do with our hands during M week? Tell me one thing for each day.", "It's Friday. How do you find out if I know the letter M? Say what you'd ask me."],
   "q115": ["Give me a real example of a note to a parent after a session, without the child's name.", "What is in your tutoring bag? List everything.", "How do you set goals with the parent at the very start?", "How do you show the parent the child's progress after a month?"],
   "q118": ["Which of those children surprised you the most, and why?", "What did the parents say or notice at home?", "How long did it take before you saw real change?", "What one thing made the biggest difference for those children?"],
-  "q027": ["Which letters and sounds do you teach in the first month, and why those?", "What do you teach in the middle of the year?", "Where do sight words fit into your year?", "What should a child be able to read by the end of kindergarten?"],
-  "q029": ["Please say or sing your favorite transition chant.", "What do you say to get everyone quiet and looking at you?", "How do you line children up without chaos?", "What do you do with a child who will not stop the activity?"],
-  "q030": ["Which letter sounds do you check first, and in what order do you show the letters?", "What does your record sheet look like? Describe it.", "What counts as knowing a sound, and what does not?", "How often do you check again?"],
+  "q027": ["What does one phonics lesson look like in September? Tell me what happens first, next and last.", "It's January now. What are you teaching in phonics?", "It's May. What are the children reading and spelling? Give me real examples.", "When do you start sight words? Name the first ones you teach."],
+  "q029": ["I don't stop playing. What do you say and do now?", "Now line us all up at the door. Say it out loud, just like you would.", "The room is very loud. How do you get everyone quiet? Say it or sing it.", "We're coming in from the playground and we're wild. How do you calm us down?"],
+  "q030": ["Which letters do you show me first? Say them in order.", "I look at a letter and say its name, but not its sound. What do you say to me?", "What do you write down while you check me? Describe your paper.", "I knew eight sounds and missed the rest. What do you teach me next, and why?"],
   "q031": ["How do you explain silent e to a child, word for word?", "Give me ten word pairs you use, like cap and cape.", "Describe a practice activity or game, step by step.", "What mistakes do children make with silent e, and how do you fix them?"],
   "q038": ["What does your daily fluency routine look like, step by step?", "What does the child read from: word lists, phrases, sentences or stories?", "How do you time or track progress?", "What do you do with a child who reads fast but makes many mistakes?"],
   "q039": ["Which vowel teams do you teach first, and in what order?", "What sayings or tricks do you use, like when two vowels go walking? Do you still teach it?", "Give me a word list for the vowel teams in rain and in tree.", "Describe your practice game, with the rules."],
   "q041": ["What was the title at the top of the page and the instructions?", "Describe each item on the page, one by one.", "Why did children love it?", "What other pages did you make in the same style?"],
-  "q047": ["What are the very first signs you notice, at what age?", "What do you tell a parent when you see these signs?", "What do you do differently in each lesson for that child?", "Which activities help that child the most?"],
-  "q060": ["List the first five skills on the checklist, in order.", "List the next skills, through the end of the year.", "How often do you check each skill?", "How do you share the checklist with parents?"],
+  "q047": ["What did that child's reading sound like? Give me some examples of the mistakes.", "What did you do differently when you taught that child?", "What did you say to the parents? Say it the way you said it to them.", "Which activity helped that child the most? Tell me how to do it."],
+  "q060": ["Now it's the middle of kindergarten. Name the next five skills you would check.", "It's the end of kindergarten. What should the child be able to read? Give me real examples.", "Pick one of those skills, and check me on it right now. Say exactly what you'd say.", "What would you tell a parent whose child is behind on the list?"],
   "q087": ["What does your progress chart look like? Describe it.", "How often do you check progress, and how?", "What do you show parents, and how often?", "How do you decide a child no longer needs extra help?"],
   "q093": ["What are the exact rules, step by step?", "What materials do you need, and how do you make them?", "How do you make it easier for a beginner?", "How do you make it harder for a child who is ready?"],
   "q098": ["Which letters and sounds should a child know before kindergarten?", "Which math skills should they have?", "Which self-care and social skills matter most?", "What activities can a parent do at home this summer to get ready?"],
-  "q100": ["Where and when did you teach, and which ages?", "When and how did you start tutoring children at home?", "What kind of child do you help the most?", "What do parents usually say about the change in their child?"]
+  "q100": ["Where and when did you teach, and which ages?", "When and how did you start tutoring children at home?", "What kind of child do you help the most?", "What do parents usually say about the change in their child?"],
+  "q049": ["Now it's touching day. What is out, and what do you ask?", "Now it's hearing day. What do the children listen to, and what do you ask?", "Now do tasting and seeing. What do you use for each one?", "What do the children make at the end? Tell me how to make it, one step at a time."],
+  "q063": ["Name the other helpers you teach. For each one, tell me one thing the children do or play.", "What do you put in the dress-up corner for this? Name everything.", "Which real visitor or field trip worked best? Tell me what happened.", "What do the children make for this theme? Tell me how to make it, one step at a time."],
+  "q043": ["What is on your weather chart? Describe it.", "Tell me about one weather activity or experiment. What do you need, and what do the children do?", "How do you teach the four seasons? Tell me what you show for each one.", "Which weather books or songs do you use? Name them."],
+  "q089": ["Name the animal words you teach. List as many as you can.", "Tell me about one animal game. How do you play it?", "What do the children make for the animal theme? Tell me how, one step at a time.", "Which animal books do you read, and what do you ask while you read?"],
+  "q081": ["What do you plant with the children, and how do you do it?", "Name three spring books you read, and tell me why you like each one.", "What spring math activity do you do? Tell me what the children count, sort or measure.", "What spring craft goes home? Tell me how to make it, one step at a time."],
+  "q040": ["What do we need for that game? Name every piece.", "Now teach me a game for take away. How do we play?", "How do you make these games easier for a child who is struggling?", "Which card or dice game could a family play at the kitchen table? Tell me the rules."],
+  "q111": ["Now fill the bag for D, E and F. Name three things for each letter.", "Now fill the bag for G and H. Name three things for each letter.", "Say or sing one rhyme or song for A, for B, for C and for D.", "Now do the same for E, F, G and H."],
+  "q112": ["Now fill the bag for L, M and N. Name three things for each letter.", "Now fill the bag for O and P. Name three things for each letter.", "Say or sing one rhyme or song for I, for J, for K and for L.", "Now do the same for M, N, O and P."],
+  "q113": ["Now fill the bag for T, U and V. Name three things for each letter.", "Now fill the bag for W, X, Y and Z. Name what you use, even for the hard ones.", "Say or sing one rhyme or song for Q, for R, for S, for T and for U.", "Now do the same for V, W, X, Y and Z."]
 };
+
+// Go-back questions: small, specific questions about answers that came out short or general. The nightly run adds
+// more here (pipeline/go_back.py). One JSON object per line; clips are audio/dNNN.mp3. Ids are never reused.
+// They count toward her 5 a day. Up to GO_BACK_PER_DAY come first each day, so she also gets new topics.
+const GO_BACK_PER_DAY = 3;
+const GO_BACK = [
+  {"id": "d001", "about": "q119", "grades": "K-2", "topic": "Reading a new word", "text": "Pretend I'm six, and I'm reading to you. I get stuck on the word ship, and I look up at you. What do you say to me first? And if that doesn't work, what do you say next?"},
+  {"id": "d002", "about": "q119", "grades": "K-2", "topic": "Reading a new word", "text": "I'm still reading to you. I look at the picture and say boat, but the word is ship. What do you say to me?"},
+  {"id": "d003", "about": "q002", "grades": "PreK-K", "topic": "First letters", "text": "Your mystery bag is ready for the letter B. Reach in and name everything that is in it, one thing at a time."},
+  {"id": "d004", "about": "q002", "grades": "PreK-K", "topic": "First letters", "text": "Pretend I'm four, and I just pulled a ball out of your mystery bag. Talk to me. What do you say, and what do you want me to say back?"},
+  {"id": "d005", "about": "q002", "grades": "PreK-K", "topic": "First letters", "text": "You start a brand-new child on Monday. Name the first six letters you would teach that child, in order."},
+  {"id": "d006", "about": "q004", "grades": "PreK-1", "topic": "Hearing sounds in words", "text": "Pretend I'm five. Play a listening game with me that uses only our ears, with no letters and nothing to look at. Start playing."},
+  {"id": "d007", "about": "q004", "grades": "PreK-1", "topic": "Hearing sounds in words", "text": "Now play a different listening game with me. What do you say, and what do I have to do?"},
+  {"id": "d008", "about": "q006", "grades": "K-1", "topic": "Blending sounds", "text": "Say ten short words that a child can sound out when they are just learning to blend, one after another."},
+  {"id": "d009", "about": "q006", "grades": "K-1", "topic": "Blending sounds", "text": "Pretend I'm five. I can say the sounds in the word sun, but I can't put them together. Help me, out loud."},
+  {"id": "d010", "about": "q010", "grades": "K-2", "topic": "New struggling reader", "text": "Think of the last child you tested in a first session. What exactly did you put in front of them to read? Tell me its name, or describe it."},
+  {"id": "d011", "about": "q010", "grades": "K-2", "topic": "New struggling reader", "text": "While that child was reading to you, what were you listening for? Name the mistakes you wrote down."},
+  {"id": "d012", "about": "q118", "grades": "PreK-2", "topic": "Tutoring success stories", "text": "Think of a child you taught who spoke no English. What did you do together in the very first lesson? Take me through it."}
+];
+
+// Questions she answers as herself, not by pretending to teach a child, so they get a different tip and hints.
+const ABOUT_HER = new Set(['q116', 'q100', 'q118', 'q047', 'q060', 'q027', 'q102', 'q041', 'q115', 'q087', 'q092', 'q051', 'q055', 'q098', 'q037', 'q065', 'q097', 'q095', 'q059', 'q094', 'q099', 'q001', 'q093', 'q074']);
+const TIPS = {
+  child: "Pretend I'm the child. Say exactly what you'd say to me, and name the actual words and objects you'd use.",
+  her: 'Think of a real child or a real day (no names needed). Name the actual books, words and objects you used.'
+};
+// Shown one at a time while she records, so she always has a next thing to say. [seconds, hint]
+const HINTS = {
+  child: [[0, "Say it just like you'd say it to the child."], [12, 'What does the child say or do back?'], [26, 'Which words and objects are you using? Name them.'],
+    [42, 'What if the child gets it wrong? What do you say?'], [60, "What comes next? Keep going as long as you like."]],
+  her: [[0, 'Picture a real child or a real day.'], [12, 'Name the actual books, words or objects.'], [26, 'Can you give one more example?'],
+    [42, 'What did you do when it did not work?'], [60, 'Is there anything else? Take as long as you like.']]
+};
+const kindOf = q => ABOUT_HER.has(q.parent || q.about || q.id) ? 'her' : 'child';
 
 // One-off items asked before anything else until she records them (they don't count toward the daily 5).
 // If she taps "Not now", it comes back the next day.
@@ -340,14 +384,15 @@ function allLog() {
 const goal = () => 5;
 const questions = () => QUESTIONS;
 const isFollow = id => /-f\d+$/.test(id);
+const isGoBack = id => /^d\d+$/.test(id);
 const isExtra = id => isFollow(id) || SPECIAL.some(x => x.id === id);
 const QBYID = new Map(QUESTIONS.map(q => [q.id, q]));
 function followupsOf(q) {
   return (FOLLOWUPS[q.id] || []).map((text, i, all) => ({ id: `${q.id}-f${i + 1}`, parent: q.id, followup: true, n: i + 1, of: all.length,
     text, topic: q.topic, grades: q.grades }));
 }
-const ALL_ITEMS = new Map(SPECIAL.concat(QUESTIONS.flatMap(q => [q, ...followupsOf(q)])).map(q => [q.id, q]));
-// the daily goal counts main questions only; follow-ups are extra detail on the same question
+const ALL_ITEMS = new Map(SPECIAL.concat(QUESTIONS.flatMap(q => [q, ...followupsOf(q)]), GO_BACK).map(q => [q.id, q]));
+// the daily goal counts main and go-back questions; follow-ups are extra detail on the same question
 function doneToday() {
   const t = today();
   return new Set(allLog().filter(e => e.status === 'recorded' && e.day === t && !isExtra(e.qid)).map(e => e.qid)).size;
@@ -368,7 +413,13 @@ function queue() {
   const todo = questions().filter(q => !recorded.has(q.id));
   const fresh = todo.filter(q => !lastSkip.has(q.id));
   const skipped = todo.filter(q => lastSkip.has(q.id)).sort((a, b) => lastSkip.get(a.id) < lastSkip.get(b.id) ? -1 : 1);
-  return specials.concat(pending, fresh, skipped);
+  // go-back questions: a few first each day, the rest after everything new; a skipped one is not asked again.
+  // Never on the same day as the answer they are about.
+  const answeredBefore = new Set(log.filter(e => e.status === 'recorded' && e.day < today()).map(e => e.qid));
+  const goBack = GO_BACK.filter(q => answeredBefore.has(q.about) && !recorded.has(q.id) && !lastSkip.has(q.id));
+  const goBackToday = new Set(log.filter(e => isGoBack(e.qid) && e.status === 'recorded' && e.day === today()).map(e => e.qid)).size;
+  const now = Math.max(0, GO_BACK_PER_DAY - goBackToday);
+  return specials.concat(pending, goBack.slice(0, now), fresh, skipped, goBack.slice(now));
 }
 function takesFor(qid) { return allLog().filter(e => e.status === 'recorded' && e.qid === qid).length; }
 
@@ -482,9 +533,21 @@ function say(id, text) {
   clip.src = 'audio/' + id + '.mp3';
   const p = clip.play(); if (p && p.catch) p.catch(fallback);
 }
+// Once a day, before the first "pretend I'm the child" question, the app says the tip out loud.
+function sayWithTip() {
+  const q = cur;
+  if (q.special || kindOf(q) !== 'child' || store.get('tipDay', '') === today()) return say(q.id, q.text);
+  store.set('tipDay', today());
+  hush();
+  let went = false;
+  const go = () => { if (!went) { went = true; if (view === 'question' && cur === q) say(q.id, q.text); } };
+  clip.onended = go; clip.onerror = go;
+  clip.src = 'audio/tip.mp3';
+  const p = clip.play(); if (p && p.catch) p.catch(go);
+}
 function hush() {
   try { window.speechSynthesis && speechSynthesis.cancel(); } catch {}
-  try { clip.onerror = null; clip.pause(); } catch {}
+  try { clip.onerror = clip.onended = null; clip.pause(); } catch {}
 }
 
 // ---------- recording ----------
@@ -585,7 +648,7 @@ function questionHTML() {
   const label = again ? 'Recording this answer again'
     : cur.special ? cur.label
     : cur.followup ? `More about “${cur.topic}” (${cur.n} of ${cur.of})`
-    : n < g ? `Question ${n + 1} of ${g}` : `Bonus question ${n - g + 1}`;
+    : (n < g ? `Question ${n + 1} of ${g}` : `Bonus question ${n - g + 1}`) + (cur.about ? `. Back to “${cur.topic}”` : '');
   return `<div class="count">${label}</div>
     <div class="bar"><i style="width:${Math.round(Math.min(n, g) / g * 100)}%"></i></div>
     <p class="q" id="qtext">${esc(cur.text)}</p>`;
@@ -596,16 +659,16 @@ function renderQuestion(readAloud) {
   header(greeting(), 'Take your time. Talk like you are teaching.');
   app.innerHTML = `${questionHTML()}
     <button class="speak" id="say">${icon('spk')} Read it to me again</button>
-    <p class="tip">${cur.special ? esc(cur.tip) : cur.followup ? 'Take as long as you like. Every detail helps.' : 'Give real examples, the exact words you say to children, and the mistakes they make.'}</p>
+    <p class="tip">${cur.special ? esc(cur.tip) : esc(TIPS[kindOf(cur)])}</p>
     <button class="big rec" id="rec">${icon('mic')} Record my answer</button>
-    <button class="link" id="skip">${cur.special ? 'Not now' : cur.followup ? 'Skip this one' : 'Skip this one for now'}</button>
+    <button class="link" id="skip">${cur.special ? 'Not now' : cur.followup || cur.about ? 'Skip this one' : 'Skip this one for now'}</button>
     <div id="msg"></div>
     <div id="status" class="status"></div>`;
   $('#say').onclick = () => say(cur.id, cur.text);
   $('#skip').onclick = skip;
   $('#rec').onclick = beginRecording;
   showStatus();
-  if (readAloud) say(cur.id, cur.text);
+  if (readAloud) sayWithTip();
 }
 
 async function beginRecording() {
@@ -620,13 +683,15 @@ async function beginRecording() {
   header('Recording…', 'Tap Done when you have finished.');
   app.innerHTML = `${questionHTML()}
     <div class="live" aria-live="polite"><span class="dot"></span><span id="clock">Recording 0:00</span></div>
-    <button class="big done" id="stop">${icon('stop')} Done</button>
+    ${cur.special ? '' : `<p class="hint" id="hint">${esc(HINTS[kindOf(cur)][0][1])}</p>`}
+    <button class="big done" id="stop">${icon('square')} Done</button>
     <button class="link" id="again">Start this answer over</button>`;
   $('#stop').onclick = finishRecording;
   $('#again').onclick = async () => { await stopRec(); beginRecordingFresh(); };
   tick = setInterval(() => {
     const s = (Date.now() - recStart) / 1000;
     const c = $('#clock'); if (c) c.textContent = 'Recording ' + mmss(s);
+    const h = $('#hint'); if (h) { const t = HINTS[kindOf(cur)].filter(x => s >= x[0]).pop()[1]; if (h.textContent !== t) h.textContent = t; }
     if (s >= MAX_SECONDS) finishRecording();
   }, 500);
 }
@@ -758,11 +823,12 @@ function renderAdmin() {
   if (!S) { app.innerHTML = '<p>Could not load data yet.</p><button class="small" id="r">Refresh</button>'; $('#r').onclick = () => refresh().then(renderAdmin); return; }
   const log = allLog(), qs = QUESTIONS, byId = ALL_ITEMS;
   const recs = log.filter(e => e.status === 'recorded');
-  const answered = new Set(recs.filter(e => !isExtra(e.qid)).map(e => e.qid));
+  const answered = new Set(recs.filter(e => !isExtra(e.qid) && !isGoBack(e.qid)).map(e => e.qid));
+  const goBackDone = new Set(recs.filter(e => isGoBack(e.qid)).map(e => e.qid)).size;
   const followAnswered = new Set(recs.filter(e => isFollow(e.qid)).map(e => e.qid)).size;
   const active = qs;
   const days = new Map(); recs.filter(e => !isExtra(e.qid)).forEach(e => days.set(e.day, (days.get(e.day) || 0) + 1));
-  const skippedNow = [...new Set(log.filter(e => e.status === 'skipped' && !isExtra(e.qid)).map(e => e.qid))].filter(id => !answered.has(id));
+  const skippedNow = [...new Set(log.filter(e => e.status === 'skipped' && !isExtra(e.qid) && !isGoBack(e.qid)).map(e => e.qid))].filter(id => !answered.has(id));
   const secs = recs.reduce((a, e) => a + (+e.seconds || 0), 0);
   // last 8 weeks calendar, Monday first
   const cells = []; const d0 = new Date(); d0.setHours(12, 0, 0, 0); d0.setDate(d0.getDate() - ((d0.getDay() + 6) % 7) - 49);
@@ -777,6 +843,7 @@ function renderAdmin() {
     <div class="stats">
       <div class="stat"><b>${answered.size}</b><span>of ${active.length} questions answered</span></div>
       <div class="stat"><b>${followAnswered}</b><span>follow-ups answered</span></div>
+      <div class="stat"><b>${goBackDone}</b><span>of ${GO_BACK.length} go-back questions answered</span></div>
       <div class="stat"><b>${recs.some(e => e.qid === 'consent01') ? 'Yes' : 'Not yet'}</b><span>voice permission recorded</span></div>
       <div class="stat"><b>${days.size}</b><span>days recorded</span></div>
       <div class="stat"><b>${doneToday()}</b><span>answered today</span></div>
