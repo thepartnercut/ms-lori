@@ -240,7 +240,7 @@ const QUESTIONS = [
 const FOLLOWUPS = {
   "q001": ["Let's go step by step. What is the very first thing you say to the children, word for word, and what do they do?", "What materials do you set out, and how many of each?", "What mistakes do children make during this lesson, and what do you say to fix each one?", "At the end, how do you check that each child really learned it?"],
   "q002": ["Tell me about your mystery bag. Which letter do you start with, which objects go in the bag, and what do you say as you pull each one out?", "Which letters do you teach first, second and third, and why that order?", "What do the children do with their hands to learn a letter? Walk me through it step by step.", "Which nursery rhymes and songs do you use? Please say or sing a few of them for me."],
-  "q003": ["Walk me through the first lesson with Unifix cubes, step by step. What do you say, and what does the child do?", "How do you teach a child to touch each object only once? What exact words do you use?", "What mistakes do children make when they count, like skipping or counting twice, and how do you fix each one?", "How do the number cards work? Describe what is on them and the game or activity you play with them."],
+  "q003": ["Walk me through the first lesson with Unifix cubes, step by step. What do you say, and what does the child do?", "How do you teach a child to touch each object only once? What exact words do you use?", "What mistakes do children make when they count, like skipping or counting twice, and how do you fix each one?", "How do the number cards work? Describe what is on them and the game or activity you play with them.", "Your answer about counting mistakes was cut off, so let's finish it. When a child counts a cube twice, or skips one, what exactly do you do? You were telling us about pointing to the object along with the child.", "Pretend I am four years old, and we have a pile of Unifix cubes. Show me how to count them, and say the exact words you would say to me.", "When you teach this counting lesson, how many children do you work with at one time, and about how long does it last?", "How do you make this counting lesson easier for a child who is having a hard time? And how do you make it harder for a child who is ready for more?", "Another teacher asks you about your counting set, with the number cards, the tower mats and the worksheets. Tell her what it is, who it is for, and how it helps a child learn to count.", "Have you looked through the pages of your counting set? Tell us anything you want changed. If you are happy with it, say: I approve this counting set for sale."],
   "q004": ["What goes in your sound mystery bag, and what exactly do you say when you play that game?", "Tell me about the recordings of sounds. Which sounds do you use, and how do you make it harder over time?", "How do you move from everyday sounds to the sounds inside words, like the first sound in sun? Give me the steps and example words.", "What do you do with a child who cannot hear the sounds yet?"],
   "q005": ["Please sing or say your good morning song for me, and the song you use to greet each child by name.", "Walk me through the calendar time. What do the children do, which songs do you sing for the days and months, and what do you say?", "How do you introduce the topic of the day? Give me an example from a real week.", "What do you do when a child will not join in, or the group gets restless?"],
   "q006": ["How do you show a child blending with pictures? Walk me through one word step by step, with exactly what you say.", "What are the first ten words you use for blending, in order?", "When a child can say c, a, t but cannot put it together, what exactly do you do and say?", "Do you use hand motions, sliding a finger, or any other trick for blending? Describe it."],
@@ -511,9 +511,13 @@ async function startRec() {
   recStart = Date.now();
   try { wake = await navigator.wakeLock?.request('screen'); } catch {}
 }
-function stopRec() {
+// iPhone Safari drops the last second or two of a recording, which cut off her last words (q003-f3, q006-f4, q119
+// on 2026-12-27). So after she taps Done, keep recording a little longer: what gets dropped is then silence.
+const TAIL_MS = 2500;
+async function stopRec(tailMs = 0) {
+  const seconds = (Date.now() - recStart) / 1000;
+  if (tailMs && rec && rec.state === 'recording') await new Promise(r => setTimeout(r, tailMs));
   return new Promise(res => {
-    const seconds = (Date.now() - recStart) / 1000;
     const finish = () => {
       try { stream && stream.getTracks().forEach(t => t.stop()); } catch {}
       try { wake && wake.release(); } catch {}
@@ -631,7 +635,10 @@ function beginRecordingFresh() { clearInterval(tick); renderQuestion(false); beg
 async function finishRecording(note) {
   if (view !== 'recording') return;
   view = 'saving'; clearInterval(tick);
-  const { blob, seconds } = await stopRec();
+  // when she leaves the app the phone may freeze the page, so save at once
+  const tail = document.hidden ? 0 : TAIL_MS;
+  if (tail) { $('#stop').disabled = true; $('#stop').textContent = 'Saving…'; $('#again').remove(); $('.live').remove(); header('Saving…', 'One moment.'); }
+  const { blob, seconds } = await stopRec(tail);
   if (seconds < 2 || blob.size < 500) {
     renderQuestion(false);
     $('#msg').innerHTML = `<div class="card">That recording was too short to keep. Tap the red button when you're ready.</div>`;
