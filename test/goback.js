@@ -20,7 +20,7 @@ const F = JSON.parse(html.slice(html.indexOf('const FOLLOWUPS = ') + 18).split('
   // her situation: these are fully answered (yesterday)
   const post = b => fetch(B + 'exec', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) });
   let n = 0;
-  for (const q of ['consent01', 'q002', 'q003', 'q004', 'q005', 'q006', 'q116', 'q100', 'q118', 'q119', 'q010'])
+  for (const q of ['consent01', 'q002', 'q003', 'q004', 'q005', 'q006', 'q116', 'q100', 'q118', 'q119', 'q010', 'q101', 'q102', 'q016', 'q018', 'q047', 'q030', 'q060', 'q027'])
     for (const id of [q, ...(F[q] || []).map((_, i) => `${q}-f${i + 1}`)])
       await post({ action: 'upload', qid: id, day: '2026-12-27', topic: 't', take: 1, seconds: 30, cid: 'c' + n++, mime: 'audio/mp4', ext: 'm4a', data: Buffer.alloc(900, 1).toString('base64'), recordedAt: '2026-12-27T15:00:00Z' });
   const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
@@ -47,17 +47,16 @@ const F = JSON.parse(html.slice(html.indexOf('const FOLLOWUPS = ') + 18).split('
   assert(!clips.includes('tip') && clips.includes(G[1].id), 'tip is only spoken once a day');
   await p.click('#skip'); await p.waitForSelector('#rec');
   assert((await p.textContent('#qtext')).trim() === G[2].text, 'a skipped go-back moves to the next one');
-  await answer(2200); await p.click('#next'); await p.waitForSelector('#rec');
-  await answer(2200); await p.click('#next'); await p.waitForSelector('#rec');
-  const firstNew = Q.find(q => q.id === 'q101');
-  assert((await p.textContent('#qtext')).trim() === firstNew.text && (await p.textContent('.count')).includes('Question 4 of 5'), 'after 3 go-backs, new topics: ' + (await p.textContent('#qtext')).slice(0, 50));
+  for (let i = 0; i < 3; i++) { await answer(2200); await p.click('#next'); await p.waitForSelector('#rec'); }
+  const firstNew = Q.find(q => q.id === 'q120');
+  assert((await p.textContent('#qtext')).trim() === firstNew.text && (await p.textContent('.count')).includes('Question 5 of 5'), 'after 4 go-backs, new topics: ' + (await p.textContent('#qtext')).slice(0, 50));
   await answer(2200);
   await p.click('#next'); await p.waitForSelector('#rec');
-  assert((await p.textContent('#qtext')).trim() === F.q101[0], 'then its smaller pieces');
+  assert((await p.textContent('#qtext')).trim() === F.q120[0], 'then its smaller pieces');
   await p.screenshot({ path: '/tmp/shots/g3-piece.png' });
   await p.goto(B + '?a#s=TESTID&admin&api=' + API); await p.waitForSelector('.stats'); await sleep(800);
   const st = await p.textContent('.stats');
-  assert(/3\s*of 12 go-back|3of \d+ go-back/.test(st), 'admin counts go-back answers'); assert(/11\s*of 118/.test(st), 'admin main count leaves go-backs out');
+  assert(/4\s*of \d+ go-back/.test(st), 'admin counts go-back answers'); assert(/19\s*of 118/.test(st), 'admin main count leaves go-backs out');
   // adult questions get the other tip
   await p.goto(B + '?r#s=TESTID&api=' + API); await p.waitForSelector('#start');
   assert(!errs.length, 'no page errors ' + errs.join(' | '));

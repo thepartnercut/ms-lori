@@ -14,7 +14,7 @@ from pathlib import Path
 import nightly
 
 HTML = nightly.REPO / 'index.html'
-MAX_WAITING, MAX_PER_NIGHT, MAX_WORDS = 9, 4, 40
+MAX_WAITING, MAX_PER_NIGHT, MAX_WORDS = 24, 4, 40
 
 
 def state_path(lib): return lib / 'go_back.json'

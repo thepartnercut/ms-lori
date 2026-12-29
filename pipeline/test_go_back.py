@@ -6,7 +6,7 @@ import go_back, nightly, voice_clips
 
 qs = nightly.load_questions()
 digs = [i for i in qs if i.startswith('d')]
-assert go_back.room(qs, [])[0] == max(0, min(4, 9 - len(digs)))
+assert go_back.room(qs, [])[0] == max(0, min(4, go_back.MAX_WAITING - len(digs)))
 assert go_back.room(qs, [{'qid': i, 'status': 'recorded'} for i in digs]) == (4, 0)
 def refused(new, allowed=4):
     try: go_back.check(new, qs, allowed)

@@ -25,8 +25,8 @@ for the first model download only, huggingface.co and us.aws.cdn.hf.co.
 ## Go-back questions (every night, after transcribing)
 
 1. `python3 pipeline/go_back.py review` prints each unreviewed answer and how many questions may be added.
-   Nothing to review, or 0 allowed: run `go_back.py done` only if there was nothing to review, and stop.
-2. Pick the answers that would hold up a product: no exact words, no named objects, books or word lists, a part of the
+   Nothing to review: stop. 0 allowed: stop without running `done`, so the answers are looked at another night.
+2. Pick the answers that would hold up a product (a blank recording always counts): no exact words, no named objects, books or word lists, a part of the
    question left out, or a cut-off ending. Write one question for each gap and save them as `/tmp/new.json`,
    a list of `{"about": "q002", "text": "..."}`. If every answer is already specific, add nothing.
    - One ask per question, 30 words or fewer, in plain spoken English, starting from something she said.
@@ -43,5 +43,9 @@ for the first model download only, huggingface.co and us.aws.cdn.hf.co.
    left, skip the call: the app then reads the question in the phone's own voice.
 5. Download the audio, then `python3 pipeline/voice_clips.py split /tmp/go_back_lines.json take.mp3 audio/`.
    Delete any clip it says does not match (the phone's voice covers it). Do not make a second call.
-6. Run `test_go_back.py` and `test_nightly.py`. Commit `index.html` and the new clips, and publish.
+6. Run `test_go_back.py` and `test_nightly.py`; both must pass. Commit only `index.html` and the new clips and push to `main`,
+   which puts them live. The user approved this for question updates on 2026-12-29 ("Yes do it!"); any other app change
+   goes through a pull request. Then check that the live page contains the new ids.
 7. `python3 pipeline/go_back.py done`.
+
+An answered question never changes its wording or clip: new wording gets a new id.
