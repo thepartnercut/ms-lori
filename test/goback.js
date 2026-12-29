@@ -32,9 +32,9 @@ const F = JSON.parse(html.slice(html.indexOf('const FOLLOWUPS = ') + 18).split('
   assert((await p.textContent('.count')).trim() === `Question 1 of 5. Back to “${G[0].topic}”`, 'starts with a go-back question: ' + (await p.textContent('.count')).trim());
   assert((await p.textContent('#qtext')).trim() === G[0].text, 'first go-back text');
   assert((await p.textContent('.tip')).startsWith("Pretend I'm the child."), 'tip is on the question screen');
-  await sleep(1000); assert(clips.includes('tip') && !clips.includes('d001'), 'the app says the tip first');
+  await sleep(1000); assert(clips.includes('tip') && !clips.includes(G[0].id), 'the app says the tip first');
   await p.screenshot({ path: '/tmp/shots/g1-question.png' });
-  await sleep(9000); assert(clips.includes('d001'), 'then reads the question by itself');
+  await sleep(9000); assert(clips.includes(G[0].id), 'then reads the question by itself');
   const answer = async ms => { await p.click('#rec'); await p.waitForSelector('#stop'); await sleep(ms); await p.click('#stop'); await p.waitForSelector('#redo'); };
   await p.click('#rec'); await p.waitForSelector('#stop');
   const h1 = await p.textContent('#hint'); await sleep(13000); const h2 = await p.textContent('#hint');
