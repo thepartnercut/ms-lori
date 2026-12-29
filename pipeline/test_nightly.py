@@ -44,7 +44,12 @@ try:
     sid = 'AKfycbx' + 'A' * 50
     for v in ['https://thepartnercut.github.io/ms-lori/#s=%s&admin' % sid, sid, 'https://script.google.com/macros/s/%s/exec' % sid]:
         assert nightly.exec_url_from(v) == 'https://script.google.com/macros/s/%s/exec' % sid
-    qs = nightly.load_questions(); assert len([k for k in qs if k.startswith('q') and '-f' not in k]) == 118 and 'consent01' in qs and qs['q002-f1']['topic'] == 'First letters' and len([k for k in qs if '-f' in k]) == 204 and qs['q101-f1']['parent'] == 'q101'
+    qs = nightly.load_questions(); assert len([k for k in qs if k.startswith('q') and '-f' not in k]) == 118 and 'consent01' in qs and qs['q002-f1']['topic'] == 'First letters' and len([k for k in qs if '-f' in k]) == 246 and qs['q101-f1']['parent'] == 'q101'
+    # go-back questions are filed under the topic they are about
+    post({'action': 'upload', 'qid': 'd003', 'day': '2026-12-20', 'topic': 'z', 'take': 1, 'seconds': 40, 'cid': 'c10', 'mime': 'audio/mp4', 'ext': 'm4a', 'data': data})
+    nightly.run(URL, lib, transcriber=lambda *a: 'A ball, a bell and a button.')
+    t = (lib / 'transcripts' / '2026-12-20_d003_z_t1.txt').read_text(); assert '(Go-back question about: How do you teach a four-year-old' in t, t
+    md = (lib / 'library.md').read_text(); assert md.count('## First letters (PreK-K)') == 1 and md.index('### q002,') < md.index('### d003,') < md.index('## Shapes'), md
     # real decoding path: faster-whisper's decoder reads the iPhone-style m4a
     from faster_whisper.audio import decode_audio
     a = decode_audio(str(m4a)); assert 30000 < len(a) < 34000, len(a)

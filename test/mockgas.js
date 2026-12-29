@@ -1,7 +1,7 @@
 // Minimal in-memory emulation of the Apps Script services Code.gs uses, plus a static server.
 const fs = require('fs'), path = require('path'), http = require('http'), vm = require('vm');
 const APPDIR = process.argv[2], PORT = +process.argv[3] || 8787;
-const OUT = '/tmp/mockdrive'; fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT);
+const OUT = '/tmp/mockdrive-' + (process.argv[3] || 'default'); fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT);
 
 let nid = 1; const files = new Map(), folders = new Map();
 class Folder { constructor(name, parent) { this.id = 'fo' + nid++; this.name = name; this.parent = parent; folders.set(this.id, this); }

@@ -48,6 +48,13 @@ def load_questions():
             for i, t in enumerate(texts, 1):
                 qs['%s-f%d' % (pid, i)] = {'id': '%s-f%d' % (pid, i), 'parent': pid, 'topic': p['topic'],
                                             'grades': p['grades'], 'text': t, 'main_question': p['text']}
+    if 'const GO_BACK = [' in html:  # questions about an earlier answer that came out short ("about" = that question)
+        gb = html[html.index('const GO_BACK = ['):]
+        for line in gb[:gb.index('\n];')].splitlines():
+            line = line.strip().rstrip(',')
+            if line.startswith('{"id"'):
+                q = json.loads(line)
+                qs[q['id']] = dict(q, about_question=qs[q['about']]['text'])
     qs['consent01'] = {'id': 'consent01', 'topic': 'Voice permission', 'grades': 'n/a',
                        'text': "I'm Lori, and I agree to have my voice cloned with HeyGen for my Learn with Ms. Lori videos."}
     return qs
@@ -96,7 +103,8 @@ def transcript_text(rec, q, words):
     mins = round((rec.get('seconds') or 0) / 60)
     head = [
         'Question %s (%s, grades %s):' % (rec['qid'], q.get('topic', ''), q.get('grades', '')) if q else 'Question %s:' % rec['qid'],
-        ('(Follow-up %s to: %s)\n' % (rec['qid'].split('-f')[1], q['main_question']) if q.get('parent') else '') + q.get('text', '') if q else '',
+        ('(Follow-up %s to: %s)\n' % (rec['qid'].split('-f')[1], q['main_question']) if q.get('parent') else
+         '(Go-back question about: %s)\n' % q['about_question'] if q.get('about') else '') + q.get('text', '') if q else '',
         '',
         'Recorded %s, take %s%s.' % (rec['day'], rec.get('take', 1), ', about %d minute%s' % (mins, '' if mins == 1 else 's') if mins else ''),
         'Audio file: %s' % rec['file'],
@@ -138,15 +146,21 @@ class Transcriber:
         return paragraphs(list(segments))
 
 
+def sort_key(d):
+    """Main answer first, then its follow-ups, then go-back answers about it."""
+    base, _, f = d['qid'].partition('-f')
+    return (d.get('about') or base, 1 if d.get('about') else 0, base, int(f or 0), d['day'], d['take'])
+
+
 def rebuild_library_md(lib, idx, questions):
     by_topic = {}
     for fid, d in idx['done'].items():
         by_topic.setdefault((d.get('topic') or 'Other', d.get('grades') or ''), []).append(d)
     lines = ['# Learn with Ms. Lori: answer library', '',
              '%d answers transcribed. Updated %s.' % (len(idx['done']), dt.datetime.now().strftime('%Y-%m-%d %H:%M')), '']
-    for (topic, grades), items in sorted(by_topic.items(), key=lambda kv: min(i['qid'] for i in kv[1])):
+    for (topic, grades), items in sorted(by_topic.items(), key=lambda kv: min(sort_key(i) for i in kv[1])):
         lines += ['## %s (%s)' % (topic, grades), '']
-        for d in sorted(items, key=lambda i: (i['qid'].split('-f')[0], int(i['qid'].split('-f')[1]) if '-f' in i['qid'] else 0, i['day'], i['take'])):
+        for d in sorted(items, key=sort_key):
             body = (lib / 'transcripts' / d['transcript']).read_text().split("Ms Lori's answer:\n\n", 1)[-1].strip()
             lines += ['### %s, %s, take %s' % (d['qid'], d['day'], d['take']), '', '> ' + d['question'], '', body, '']
     (lib / 'library.md').write_text('\n'.join(lines))
@@ -181,7 +195,7 @@ def run(exec_url, lib, model_name='small.en', limit=None, transcriber=None, log=
             (lib / 'transcripts' / (name + '.txt')).write_text(transcript_text(r, q, words))
             idx['done'][r['fileId']] = {
                 'transcript': name + '.txt', 'qid': r['qid'], 'day': r['day'], 'take': r.get('take', 1),
-                'seconds': r.get('seconds', 0), 'topic': q.get('topic', ''), 'grades': q.get('grades', ''),
+                'seconds': r.get('seconds', 0), 'about': q.get('about', ''), 'topic': q.get('topic', ''), 'grades': q.get('grades', ''),
                 'question': q.get('text', ''), 'audio_url': r.get('url', ''),
                 'transcribed_at': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'),
                 'model': getattr(transcriber, 'name', 'test'), 'took_s': round(time.time() - started, 1)}

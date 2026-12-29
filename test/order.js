@@ -1,7 +1,7 @@
 // Checks the market-ranked question order and that every new voice clip loads. Run: node test/mockgas.js . 8793 & node test/order.js
 const { chromium } = require('playwright');
 const fs = require('fs');
-const B = 'http://localhost:8793/';
+const B = `http://localhost:${process.env.PORT || 8793}/`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const assert = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
 const html = fs.readFileSync(__dirname + '/../index.html', 'utf8');
